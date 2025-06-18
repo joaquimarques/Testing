@@ -29,3 +29,8 @@ function Player:update(dt)
         self.velocity.y = -self.speed
     end
 end
+
+function Player:draw()
+    love.graphics.ellipse("fill", self.x, self.y+60, 75, 15)
+    Entity.draw(self)
+end

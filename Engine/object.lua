@@ -17,7 +17,6 @@ function Object:extend()
     for k, v in pairs(self) do
         if k:find("__") == 1 then
             class[k] = v
-            print(v)
         end
     end
     class.__index = class

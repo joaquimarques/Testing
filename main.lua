@@ -24,11 +24,6 @@ function love.keypressed(key)
     end
     if key == "k" then
         ShowCollisions()
-        if player then
-            player:destroy(Objects)
-            player = nil
-        end
-        print(player)
     end
 end
 
@@ -47,7 +42,6 @@ function love.draw()
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.setFont(love.graphics.newFont("Assets/Igiari.ttf", 32))
         love.graphics.print("Caçarola: The Game", 320, 0, 0, 1, 1)
-        love.graphics.ellipse("fill", 320, 240, 50, 25)
 
         --player:draw()
         for i=1, #Objects do
