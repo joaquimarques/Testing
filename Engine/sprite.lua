@@ -1,0 +1,106 @@
+---@class Sprite: Object
+Sprite = Object:extend()
+-- animation = {NAME: "walk", FRAMES:{0, 1, 2}, FPS:24, LOOP:true}
+-- animation = {  }
+
+function Sprite:new(x, y, spritePath)
+    Object.new(self)
+    self.index = 0
+
+    self.sprite = nil
+    if spritePath ~= nil then self:setSprite(spritePath) end
+    self.pivotX, Sprite.pivotY = 0, 0
+    self.width, Sprite.height = 0, 0
+    self.scaleX, Sprite.scaleY = 1, 1
+    self.rotation = 0
+    self.modulate = {r = 1, g = 1, b = 1, a = 1}
+    self.animation = {
+        spriteSheet = nil,
+        playing = false,
+        currentAnim = "",
+        quads = {}, -- frames position
+        animations = {}, -- {["WALK"] = {frames = {0, 1, 2}, ms = 0.33, duration = 0.99, loop = true}}
+        imageWidth = 1,
+        imageHeight = 1,
+        frameWidth = 1,
+        frameHeight = 1,
+        currentTime = 0.0,
+        fullDuration = 0.0,
+        play = function (self, animName)
+            self.currentAnim = animName
+            self.playing = true
+        end,
+        stop = function (self)
+            self.playing = false
+        end
+    }
+
+    self.x, self.y = x, y
+end
+
+function Sprite:setSprite(spritePath)
+    self.sprite = love.graphics.newImage(spritePath)
+    self.width, self.height = self.sprite:getDimensions()
+end
+
+function Sprite:destroy(tbl)
+    RemoveObject(tbl, self.index)
+end
+
+local function fpsToMs(frames, fps)
+    return (frames / fps) * 1000
+end
+
+function Sprite:update(dt)
+    if self.animation.playing then
+        self.animation.currentTime = self.animation.currentTime + dt
+        self.animation.animations[self.animation.currentAnim].duration = (self.animation.animations[self.animation.currentAnim].ms * #self.animation.animations[self.animation.currentAnim].frames) / 1000
+
+        if self.animation.currentTime >= self.animation.animations[self.animation.currentAnim].duration then
+            self.animation.currentTime = self.animation.currentTime - self.animation.animations[self.animation.currentAnim].duration
+        end
+    end
+end
+
+function Sprite.draw(self)
+    love.graphics.setColor(self.modulate.r, self.modulate.g, self.modulate.b, self.modulate.a)
+    if self.animation.playing then
+        local frameNum = math.floor(self.animation.currentTime / self.animation.animations[self.animation.currentAnim].duration * #self.animation.animations[self.animation.currentAnim].frames) + 1
+        love.graphics.draw(self.animation.spriteSheet, self.animation.quads[self.animation.animations[self.animation.currentAnim].frames[frameNum]], self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
+    else
+        love.graphics.draw(self.sprite, self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
+    end
+    love.graphics.setColor(1,1,1,1)
+end
+
+function Sprite:setPosition(x, y)
+    self.x, self.y = x, y
+end
+
+function Sprite:setScale(x, y)
+    self.scaleX, self.scaleY = x, y
+end
+
+function Sprite:setPivot(x, y)
+    self.pivotX, self.pivotY = x, y
+end
+
+function Sprite:setupAnimation(spriteSheet, columns, rows)
+    self.animation.spriteSheet = spriteSheet
+    self.animation.quads = {}
+    self.animation.imageWidth, self.animation.imageHeight = spriteSheet:getDimensions()
+    self.animation.frameWidth, self.animation.frameHeight = spriteSheet:getWidth()/columns, spriteSheet:getHeight()/rows
+    --print(self.animation.frameWidth.." x "..self.animation.frameHeight)
+    for y = 0, self.animation.imageHeight-self.animation.frameHeight, self.animation.frameHeight do
+        for x = 0, self.animation.imageWidth-self.animation.frameWidth, self.animation.frameWidth do
+            table.insert(self.animation.quads, love.graphics.newQuad(x, y, self.animation.frameWidth, self.animation.frameHeight, self.animation.imageWidth, self.animation.imageHeight))
+        end
+    end
+end
+
+function Sprite:addAnimation(name, frames, fps, loop)
+    --print(name, "("..table.concat(frames, ", ")..")", fps, loop)
+    self.animation.animations[name] = {frames = frames, fps = 0, loop = loop}
+    self.animation.animations[name].ms = fpsToMs(#frames, fps)
+    --print(#frames, fps, self.animation.animations[name].ms)
+end

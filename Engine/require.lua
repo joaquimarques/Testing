@@ -1,0 +1,11 @@
+function RequireAll()
+    require("Engine.utils")
+    require("Engine.object")
+    require("Engine.vector")
+    require("Engine.sprite")
+    require("Engine.entity")
+    
+    require("Objects.bullet")
+    require("Objects.player")
+    require("Objects.sockAndBuskin")
+end

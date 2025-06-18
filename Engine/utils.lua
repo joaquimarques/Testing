@@ -1,0 +1,83 @@
+DebugCollisions = false
+
+function KeyPressed(key)
+    return love.keyboard.isDown(key)
+end
+
+
+function IsInTable(what, tbl)
+    for i=1, #tbl do
+        if what == tbl[i] then
+            return true
+        end
+    end
+    return false
+end
+
+function AddObject(tbl, obj)
+    table.insert(tbl, obj)
+    local i = #tbl
+    obj.index = i
+    print("Adding object: "..i)
+end
+function RemoveObject(tbl, idx)
+    table.remove(tbl, idx)
+    print("Removing object: "..idx)
+    UpdateObjectsIndexes()
+end
+function CheckObjectsIndexes()
+    print('\n')
+    for _, k in ipairs(Objects) do
+        print(k, k.index)
+    end
+end
+function UpdateObjectsIndexes()
+    for v, k in ipairs(Objects) do
+        k.index = v
+    end
+end
+
+function CheckCollision(entity1, entity2)
+    return CheckRectangleCollision(entity1.x+entity1.hitboxX, entity1.y+entity1.hitboxY, entity1.hitboxW, entity1.hitboxH, entity2.x+entity2.hitboxX, entity2.y+entity2.hitboxY, entity2.hitboxW, entity2.hitboxH)
+end
+function CheckRectangleCollision(x1,y1,w1,h1, x2,y2,w2,h2)
+    return x1 < x2+w2 and x2 < x1+w1 and y1 < y2+h2 and y2 < y1+h1
+end
+function ShowCollisions()
+    DebugCollisions = not DebugCollisions
+end
+function CheckAllCollisions()
+    for i, entity1 in ipairs(Objects) do
+        for j=i+1, #Objects do
+            local entity2 = Objects[j]
+            if entity2 then
+                if entity1:is(Entity) and entity2:is(Entity) then
+                    if CheckCollision(entity1, entity2) then
+                        if IsInTable(entity2.collisionLayer, entity1.collisionMask) and entity1.hitboxActive then
+                            entity1:onCollision(entity2)
+                        end
+                        if IsInTable(entity1.collisionLayer, entity2.collisionMask) and entity2.hitboxActive then
+                            entity2:onCollision(entity1)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+function RadToDeg(rad)
+    return rad * 180/math.pi
+end
+
+function DegToRad(deg)
+    return deg * math.pi/180
+end
+
+function SaveGame()
+
+end
+
+function LoadGame()
+    
+end
