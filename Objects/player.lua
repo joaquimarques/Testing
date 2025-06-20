@@ -1,16 +1,23 @@
 ---@class Player: Entity
 Player = Entity:extend()
 
+local function simpleAnim(self)
+    self.scaleY = 1 + math.sin(self.animTime*10) * 0.25
+    self.scaleX = 1 - math.sin(self.animTime*10) * 0.25
+end
+
 function Player:new(x, y)
     Entity.new(self, x, y)
     self:setHitbox(-8, -8, 16, 8)
     self:setSprite("Assets/player.png")
     self:setPivot(8, 32)
-    self:setScale(2, 2)
+    --self:setScale(2, 2)
     self.collisionLayer = "player"
     self.collisionMask = {"wall"}
     
     self.speed = 135
+    self.animTime = 0
+    simpleAnim(self)
 end
 
 function Player:update(dt)
@@ -31,6 +38,11 @@ function Player:update(dt)
     end
     self.velocity = self.velocity:normalized() * self.speed
     self:applyVelocity(dt)
+
+    if self.velocity ~= Vector(0, 0) then
+        self.animTime = self.animTime + dt
+        simpleAnim(self)
+    end
 end
 
 function Player:draw()

@@ -2,6 +2,11 @@
 Vector = Object:extend()
 
 function Vector:new(x, y)
+    Object.new(self)
+    self.x, self.y = x, y
+end
+
+function Vector:set(x, y)
     self.x, self.y = x, y
 end
 
@@ -25,6 +30,18 @@ end
 
 function Vector:angle()
     return math.atan2(self.y, self.x)
+end
+
+-- Based on Godot
+function Vector:moveToward(to, dt)
+    local v = self
+    local v2 = to - v
+    local len = v2:len()
+    if len <= dt then
+        return to
+    else
+        return v + (v2 / len) * dt
+    end
 end
 
 function Vector.__add(a, b)
@@ -53,6 +70,11 @@ end
 
 function Vector.__eq(a, b)
     return a.x == b.x and a.y == b.y
+end
+
+function Vector.__tostring(v)
+    --return "(x: "..v.x..", y: "..v.y..")"
+    return string.format("(x: %.4f, y: %.4f)", v.x, v.y)
 end
 
 function Vector:__call(...)

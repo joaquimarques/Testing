@@ -4,5 +4,7 @@ function StartUpGame()
     Hump = require("Lib.hump")
     RequireAll()
 
+    -- Globals
     Objects = {}
+    Score = 0
 end

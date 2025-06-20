@@ -13,5 +13,5 @@ function Points:new(x, y)
     self:setupAnimation(love.graphics.newImage("Assets/math.png"), 3, 2)
     self:addAnimation("PLUS", {1, 2, 3, 2}, 16, true)
     self:addAnimation("MINUS", {4, 5, 6, 5}, 16, true)
-    self.animation:play("MINUS")
+    self.animation:play("PLUS")
 end

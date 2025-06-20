@@ -42,8 +42,8 @@ end
 function love.draw()
     Push:start()
         love.graphics.setColor(1, 1, 1, 1)
-        love.graphics.setFont(love.graphics.newFont("Assets/Igiari.ttf", 32))
-        love.graphics.print("Caçarola: The Game", 320, 0, 0, 1, 1)
+        love.graphics.setFont(love.graphics.newFont("Assets/Igiari.ttf", 16))
+        love.graphics.print(tostring(Score), 96, 192-20, 0, 1, 1)
 
         --player:draw()
         for i=1, #Objects do

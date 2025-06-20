@@ -4,7 +4,7 @@ Entity = Sprite:extend()
 function Entity:new(x, y)
     Sprite.new(self, x, y)
     
-    Entity:setHitbox(0, 0, 16, 16)
+    Entity.setHitbox(self, 0, 0, 16, 16)
     self.hitboxActive = true
     self.collisionLayer = "" -- What you are. "player", "enemy", "projectile".
     self.collisionMask = {} -- What you are gonna collide with.
