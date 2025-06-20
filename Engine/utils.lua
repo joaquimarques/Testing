@@ -74,6 +74,10 @@ function DegToRad(deg)
     return deg * math.pi/180
 end
 
+function Clamp(number, min, max)
+    return math.max(min, math.min(number, max))
+end
+
 function SaveGame()
 
 end

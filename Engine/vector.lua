@@ -27,6 +27,34 @@ function Vector:angle()
     return math.atan2(self.y, self.x)
 end
 
+function Vector.__add(a, b)
+    assert(a:is(Vector) and b:is(Vector), "Must be vectors.")
+    return Vector(a.x + b.x, a.y + b.y)
+end
+
+function Vector.__sub(a, b)
+    assert(a:is(Vector) and b:is(Vector), "Must be vectors.")
+    return Vector(a.x - b.x, a.y - b.y)
+end
+
+function Vector.__mul(a, b)
+    if type(a) == "number" then
+        return Vector(b.x * a, b.y * a)
+    elseif type(b) == "number" then
+        return Vector(a.x * b, a.y * b)
+    else
+        return Vector(a.x * b.x, a.y * b.y)
+    end
+end
+
+function Vector.__div(a, b)
+    return Vector(a.x / b, a.y / b)
+end
+
+function Vector.__eq(a, b)
+    return a.x == b.x and a.y == b.y
+end
+
 function Vector:__call(...)
     local v = setmetatable({}, self)
     v:new(...)

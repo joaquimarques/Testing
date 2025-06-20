@@ -6,21 +6,23 @@ math.randomseed(os.clock())
 require("Engine.game")
 StartUpGame()
 
-WINDOW_WIDTH, WINDOW_HEIGHT = 640, 480
-VIRTUAL_WITDH, VIRTUAL_HEIGHT =640, 480
+VIRTUAL_WITDH, VIRTUAL_HEIGHT = 192, 192
+WINDOW_WIDTH, WINDOW_HEIGHT = 768, 768
 Push:setupScreen(VIRTUAL_WITDH, VIRTUAL_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, {vsync=true, resizable=true})
 
-local player = Player(320, 240)
-local sAb = SockAndBuskin(320, 32, player)
+local player = Player(96, 96)
+local sAb = SockAndBuskin(96, 0, player)
+local point = Points(8, 8)
 AddObject(Objects, player)
 AddObject(Objects, sAb)
+AddObject(Objects, point)
 
 function love.load()
 end
 
 function love.keypressed(key)
     if key == "j" and player then
-        AddObject(Objects, Bullet(player.x, player.y))
+        --AddObject(Objects, Bullet(player.x, player.y))
     end
     if key == "k" then
         ShowCollisions()

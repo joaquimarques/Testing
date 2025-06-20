@@ -4,7 +4,7 @@ SockAndBuskin = Entity:extend()
 function SockAndBuskin:new(x, y, playerRef)
     Entity.new(self, x, y)
     self:setSprite("Assets/sock_and_buskin.png")
-    self:setHitbox(-32, -32, 64, 64)
+    self:setHitbox(-16, -16, 32, 32)
     self.collisionLayer = "enemy"
     self.collisionMask = {"player"}
     
@@ -14,7 +14,7 @@ function SockAndBuskin:new(x, y, playerRef)
     self.current_mask = math.random(0, 1)
     self.hp = 6
 
-    self:setScale(4, 4)
+    self:setScale(2, 2)
     self:setPivot(8, 8)
     self:setupAnimation(love.graphics.newImage("Assets/sock_and_buskin.png"), 2, 1)
     self:addAnimation("SOCK", {1}, 1, false)

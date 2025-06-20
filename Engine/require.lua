@@ -8,4 +8,5 @@ function RequireAll()
     require("Objects.bullet")
     require("Objects.player")
     require("Objects.sockAndBuskin")
+    require("Objects.points")
 end

@@ -16,10 +16,11 @@ function Sprite:new(x, y, spritePath)
     self.modulate = {r = 1, g = 1, b = 1, a = 1}
     self.animation = {
         spriteSheet = nil,
+        isAnim = false,
         playing = false,
         currentAnim = "",
         quads = {}, -- frames position
-        animations = {}, -- {["WALK"] = {frames = {0, 1, 2}, ms = 0.33, duration = 0.99, loop = true}}
+        animations = {}, -- {["WALK"] = {frames = {1, 2, 3}, ms = 333, duration = 999, loop = true}}
         imageWidth = 1,
         imageHeight = 1,
         frameWidth = 1,
@@ -27,6 +28,7 @@ function Sprite:new(x, y, spritePath)
         currentTime = 0.0,
         fullDuration = 0.0,
         play = function (self, animName)
+            self.currentTime = 0.0
             self.currentAnim = animName
             self.playing = true
         end,
@@ -57,6 +59,11 @@ function Sprite:update(dt)
         self.animation.animations[self.animation.currentAnim].duration = (self.animation.animations[self.animation.currentAnim].ms * #self.animation.animations[self.animation.currentAnim].frames) / 1000
 
         if self.animation.currentTime >= self.animation.animations[self.animation.currentAnim].duration then
+            if self.animation.animations[self.animation.currentAnim].loop == false then
+                self.animation.currentTime = self.animation.animations[self.animation.currentAnim].duration
+                self.animation.playing = false
+                return
+            end
             self.animation.currentTime = self.animation.currentTime - self.animation.animations[self.animation.currentAnim].duration
         end
     end
@@ -64,8 +71,9 @@ end
 
 function Sprite.draw(self)
     love.graphics.setColor(self.modulate.r, self.modulate.g, self.modulate.b, self.modulate.a)
-    if self.animation.playing then
+    if self.animation.isAnim then
         local frameNum = math.floor(self.animation.currentTime / self.animation.animations[self.animation.currentAnim].duration * #self.animation.animations[self.animation.currentAnim].frames) + 1
+        frameNum = Clamp(frameNum, 0, #self.animation.animations[self.animation.currentAnim].frames)
         love.graphics.draw(self.animation.spriteSheet, self.animation.quads[self.animation.animations[self.animation.currentAnim].frames[frameNum]], self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
     else
         love.graphics.draw(self.sprite, self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
@@ -87,6 +95,7 @@ end
 
 function Sprite:setupAnimation(spriteSheet, columns, rows)
     self.animation.spriteSheet = spriteSheet
+    self.animation.isAnim = true
     self.animation.quads = {}
     self.animation.imageWidth, self.animation.imageHeight = spriteSheet:getDimensions()
     self.animation.frameWidth, self.animation.frameHeight = spriteSheet:getWidth()/columns, spriteSheet:getHeight()/rows
@@ -102,5 +111,5 @@ function Sprite:addAnimation(name, frames, fps, loop)
     --print(name, "("..table.concat(frames, ", ")..")", fps, loop)
     self.animation.animations[name] = {frames = frames, fps = 0, loop = loop}
     self.animation.animations[name].ms = fpsToMs(#frames, fps)
-    --print(#frames, fps, self.animation.animations[name].ms)
+    print(#frames, fps, self.animation.animations[name].ms, loop)
 end
