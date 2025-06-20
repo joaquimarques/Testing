@@ -29,6 +29,7 @@ function SockAndBuskin:update(dt)
         self.goto = self.goto:normalized()
         self.velocity.x, self.velocity.y = self.goto.x*self.speed, self.goto.y*self.speed
         --self.goto:print()
+        self:applyVelocity(dt)
     end
     if self.hp <= 0 then
         self:destroy(Objects)

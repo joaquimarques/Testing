@@ -10,7 +10,6 @@ function Entity:new(x, y)
     self.collisionMask = {} -- What you are gonna collide with.
     self.velocity = Vector(0, 0)
     self.group = ""
-    self.can_move = true
 end
 
 function Entity:setHitbox(x, y, w, h)
@@ -27,10 +26,11 @@ end
 
 function Entity:update(dt)
     Sprite.update(self, dt)
-    if self.can_move then
-       self.x = self.x + self.velocity.x * dt
-        self.y = self.y + self.velocity.y * dt 
-    end
+end
+
+function Entity:applyVelocity(dt)
+    self.x = self.x + self.velocity.x * dt
+    self.y = self.y + self.velocity.y * dt 
 end
 
 function Entity:draw()

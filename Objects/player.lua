@@ -28,6 +28,7 @@ function Player:update(dt)
     if KeyPressed("w") then
         self.velocity.y = -self.speed
     end
+    self:applyVelocity(dt)
 end
 
 function Player:draw()
