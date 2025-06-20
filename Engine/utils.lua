@@ -1,3 +1,5 @@
+Utils = {}
+
 DebugCollisions = false
 
 function KeyPressed(key)
@@ -66,16 +68,22 @@ function CheckAllCollisions()
     end
 end
 
-function RadToDeg(rad)
+function Utils.radToDeg(rad)
     return rad * 180/math.pi
 end
-
-function DegToRad(deg)
+function Utils.degToRad(deg)
     return deg * math.pi/180
 end
 
-function Clamp(number, min, max)
+function Utils.clamp(number, min, max)
     return math.max(min, math.min(number, max))
+end
+
+function Utils.lerp(initial, final, weight)
+    return initial * (1 - weight) + final * weight
+end
+function Utils.lerpAngle(initial, final, weight)
+    return initial * (1 - weight) + final * weight
 end
 
 function SaveGame()

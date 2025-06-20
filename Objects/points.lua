@@ -9,9 +9,20 @@ function Points:new(x, y)
     self:setScale(2, 2)
     self.collisionLayer = "item"
     self.collisionMask = {"player"}
-
     self:setupAnimation(love.graphics.newImage("Assets/math.png"), 3, 2)
     self:addAnimation("PLUS", {1, 2, 3, 2}, 16, true)
     self:addAnimation("MINUS", {4, 5, 6, 5}, 16, true)
-    self.animation:play("PLUS")
+
+    local a = {[1] = 10, [2] = -10}
+    self.points = a[math.random(1, 2)]
+    if self.points > 0 then
+        self.animation:play("PLUS")
+    elseif self.points < 0 then
+        self.animation:play("MINUS")
+    end
+end
+
+function Points:onCollision(other)
+    Score = Score + self.points
+    self:destroy(Objects)
 end

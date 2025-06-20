@@ -4,12 +4,12 @@ Bullet = Entity:extend()
 function Bullet:new(x, y)
   Entity.new(self, x, y)
   self:setSprite("Assets/normal_bullet.png")
-  self:setHitbox(-8, -25, 18, 50)
-  self:setPivot(12, 30)
+  self:setHitbox(-4, -4, 8, 8)
+  self:setPivot(8, 8)
   self.collisionLayer = "projectile"
   self.collisionMask = {"enemy"}
 
-  self.speed = 655
+  self.speed = 250
   self.velocity.y = -self.speed
 end
 function Bullet:update(dt)

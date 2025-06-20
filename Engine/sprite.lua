@@ -73,7 +73,7 @@ function Sprite.draw(self)
     love.graphics.setColor(self.modulate.r, self.modulate.g, self.modulate.b, self.modulate.a)
     if self.animation.isAnim then
         local frameNum = math.floor(self.animation.currentTime / self.animation.animations[self.animation.currentAnim].duration * #self.animation.animations[self.animation.currentAnim].frames) + 1
-        frameNum = Clamp(frameNum, 0, #self.animation.animations[self.animation.currentAnim].frames)
+        frameNum = Utils.clamp(frameNum, 0, #self.animation.animations[self.animation.currentAnim].frames)
         love.graphics.draw(self.animation.spriteSheet, self.animation.quads[self.animation.animations[self.animation.currentAnim].frames[frameNum]], self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
     else
         love.graphics.draw(self.sprite, self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
@@ -111,5 +111,5 @@ function Sprite:addAnimation(name, frames, fps, loop)
     --print(name, "("..table.concat(frames, ", ")..")", fps, loop)
     self.animation.animations[name] = {frames = frames, fps = 0, loop = loop}
     self.animation.animations[name].ms = fpsToMs(#frames, fps)
-    print(#frames, fps, self.animation.animations[name].ms, loop)
+    --print(#frames, fps, self.animation.animations[name].ms, loop)
 end

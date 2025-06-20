@@ -8,14 +8,14 @@ end
 
 function Player:new(x, y)
     Entity.new(self, x, y)
-    self:setHitbox(-8, -8, 16, 8)
+    self:setHitbox(-8, -12, 16, 12)
     self:setSprite("Assets/player.png")
     self:setPivot(8, 32)
     --self:setScale(2, 2)
     self.collisionLayer = "player"
     self.collisionMask = {"wall"}
     
-    self.speed = 135
+    self.speed = 100
     self.animTime = 0
     simpleAnim(self)
 end
@@ -42,6 +42,9 @@ function Player:update(dt)
     if self.velocity ~= Vector(0, 0) then
         self.animTime = self.animTime + dt
         simpleAnim(self)
+    else
+        self.scaleX = Utils.lerp(self.scaleX, 1, dt*15)
+        self.scaleY = Utils.lerp(self.scaleY, 1, dt*15)
     end
 end
 

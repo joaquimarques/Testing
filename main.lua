@@ -12,17 +12,18 @@ Push:setupScreen(VIRTUAL_WITDH, VIRTUAL_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, {vs
 
 local player = Player(96, 96)
 local sAb = SockAndBuskin(96, 0, player)
-local point = Points(8, 8)
+for i=0, 3 do
+    AddObject(Objects, Points(8 + 16*i, 8))
+end
 AddObject(Objects, player)
 AddObject(Objects, sAb)
-AddObject(Objects, point)
 
 function love.load()
 end
 
 function love.keypressed(key)
     if key == "j" and player then
-        --AddObject(Objects, Bullet(player.x, player.y))
+        AddObject(Objects, Bullet(player.x, player.y))
     end
     if key == "k" then
         ShowCollisions()
