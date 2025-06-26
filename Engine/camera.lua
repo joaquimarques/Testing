@@ -1,0 +1,2 @@
+Camera = Object:extend()
+

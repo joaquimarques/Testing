@@ -20,12 +20,12 @@ function Player:new(x, y)
     self.shootDelay = 0.15
     self.animTime = 0
     simpleAnim(self)
+    self.hp = 20
 end
 
 function Player:update(dt)
     Entity.update(self, dt)
 
-    self.velocity = Vector(0, 0)
     self.velocity = Input.getVector("LEFT", "RIGHT", "UP", "DOWN", true) * self.speed
     self:applyVelocity(dt)
 
@@ -37,7 +37,7 @@ function Player:update(dt)
         self.scaleY = Utils.lerp(self.scaleY, 1, dt*15)
     end
 
-    if Input.pressed("SHOOT") and self.canShoot then
+    if Input.justPressed("SHOOT") and self.canShoot then
         self.canShoot = false
         AddObject(Objects, Bullet(self.x, self.y-8))
     end
@@ -47,6 +47,13 @@ function Player:update(dt)
             self.canShoot = true
             self.shootDelay = 0.15
         end
+    end
+end
+
+function Player:damage(amount)
+    self.hp = self.hp - amount
+    if self.hp <= 0 then
+        self:destroy(Objects)
     end
 end
 

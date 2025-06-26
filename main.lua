@@ -19,7 +19,6 @@ AddObject(Objects, player)
 AddObject(Objects, sAb)
 
 function love.load()
-    
 end
 
 function love.update(dt)

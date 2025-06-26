@@ -6,7 +6,7 @@ function Points:new(x, y)
     self:setPivot(8, 8)
     self:setHitbox(-4, -4, 8, 8)
     self:setSprite("Assets/math.png")
-    self:setScale(2, 2)
+    self:setScale(1, 1)
     self.collisionLayer = "item"
     self.collisionMask = {"player"}
     self:setupAnimation(love.graphics.newImage("Assets/math.png"), 3, 2)

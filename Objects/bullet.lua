@@ -6,6 +6,7 @@ function Bullet:new(x, y)
   self:setSprite("Assets/normal_bullet.png")
   self:setHitbox(-4, -4, 8, 8)
   self:setPivot(8, 8)
+  self:setScale(1, 1)
   self.collisionLayer = "projectile"
   self.collisionMask = {"enemy"}
 
@@ -13,7 +14,7 @@ function Bullet:new(x, y)
   self:addAnimation("CROSS", {1, 2, 3, 2}, 24, true)
   self.animation:play("CROSS")
 
-  self.speed = 260
+  self.speed = 200
   self.velocity.y = -self.speed
 end
 function Bullet:update(dt)
