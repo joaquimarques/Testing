@@ -13,7 +13,7 @@ function Points:new(x, y)
     self:addAnimation("PLUS", {1, 2, 3, 2}, 16, true)
     self:addAnimation("MINUS", {4, 5, 6, 5}, 16, true)
 
-    local a = {[1] = 10, [2] = -10}
+    local a = {[1] = 100, [2] = -100}
     self.points = a[math.random(1, 2)]
     if self.points > 0 then
         self.animation:play("PLUS")

@@ -12,22 +12,14 @@ Push:setupScreen(VIRTUAL_WITDH, VIRTUAL_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, {vs
 
 local player = Player(96, 96)
 local sAb = SockAndBuskin(96, 0, player)
-for i=0, 3 do
+for i=0, 4 do
     AddObject(Objects, Points(8 + 16*i, 8))
 end
 AddObject(Objects, player)
 AddObject(Objects, sAb)
 
 function love.load()
-end
-
-function love.keypressed(key)
-    if key == "j" and player then
-        AddObject(Objects, Bullet(player.x, player.y))
-    end
-    if key == "k" then
-        ShowCollisions()
-    end
+    
 end
 
 function love.update(dt)
@@ -38,13 +30,20 @@ function love.update(dt)
             Objects[i]:update(dt)
         end
     end
+
+    if Input.justPressed("INTERACT") then
+        ShowCollisions()
+    end
+
+    Input.resetKeyStates()
 end
 
 function love.draw()
     Push:start()
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.setFont(love.graphics.newFont("Assets/Igiari.ttf", 16))
-        love.graphics.print(tostring(Score), 96, 192-20, 0, 1, 1)
+        --love.graphics.print(tostring(Score), 96, 192-20, 0, 1, 1)
+        love.graphics.printf(tostring(Score), 96, 172, 300, "center", 0, 1, 1, 150)
 
         --player:draw()
         for i=1, #Objects do

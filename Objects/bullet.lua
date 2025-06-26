@@ -9,7 +9,11 @@ function Bullet:new(x, y)
   self.collisionLayer = "projectile"
   self.collisionMask = {"enemy"}
 
-  self.speed = 250
+  self:setupAnimation(love.graphics.newImage("Assets/cross.png"), 3, 1)
+  self:addAnimation("CROSS", {1, 2, 3, 2}, 24, true)
+  self.animation:play("CROSS")
+
+  self.speed = 260
   self.velocity.y = -self.speed
 end
 function Bullet:update(dt)

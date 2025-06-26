@@ -16,6 +16,8 @@ function Player:new(x, y)
     self.collisionMask = {"wall"}
     
     self.speed = 100
+    self.canShoot = true
+    self.shootDelay = 0.15
     self.animTime = 0
     simpleAnim(self)
 end
@@ -24,19 +26,7 @@ function Player:update(dt)
     Entity.update(self, dt)
 
     self.velocity = Vector(0, 0)
-    if KeyPressed("d") and not KeyPressed("a") then
-        self.velocity.x = 1
-    end
-    if KeyPressed("a") and not KeyPressed("d") then
-        self.velocity.x = -1
-    end
-    if KeyPressed("s") and not KeyPressed("w") then
-        self.velocity.y = 1
-    end
-    if KeyPressed("w") and not KeyPressed("s") then
-        self.velocity.y = -1
-    end
-    self.velocity = self.velocity:normalized() * self.speed
+    self.velocity = Input.getVector("LEFT", "RIGHT", "UP", "DOWN", true) * self.speed
     self:applyVelocity(dt)
 
     if self.velocity ~= Vector(0, 0) then
@@ -45,6 +35,18 @@ function Player:update(dt)
     else
         self.scaleX = Utils.lerp(self.scaleX, 1, dt*15)
         self.scaleY = Utils.lerp(self.scaleY, 1, dt*15)
+    end
+
+    if Input.pressed("SHOOT") and self.canShoot then
+        self.canShoot = false
+        AddObject(Objects, Bullet(self.x, self.y-8))
+    end
+    if not self.canShoot then
+        self.shootDelay = self.shootDelay - dt
+        if self.shootDelay <= 0 then
+            self.canShoot = true
+            self.shootDelay = 0.15
+        end
     end
 end
 

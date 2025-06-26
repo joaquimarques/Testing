@@ -2,6 +2,7 @@ function RequireAll()
     require("Engine.utils")
     require("Engine.object")
     require("Engine.vector")
+    require("Engine.input")
     require("Engine.sprite")
     require("Engine.entity")
     

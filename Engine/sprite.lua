@@ -34,6 +34,9 @@ function Sprite:new(x, y, spritePath)
         end,
         stop = function (self)
             self.playing = false
+        end,
+        resume = function (self)
+            self.playing = true
         end
     }
 
@@ -56,7 +59,7 @@ end
 function Sprite:update(dt)
     if self.animation.playing then
         self.animation.currentTime = self.animation.currentTime + dt
-        self.animation.animations[self.animation.currentAnim].duration = (self.animation.animations[self.animation.currentAnim].ms * #self.animation.animations[self.animation.currentAnim].frames) / 1000
+        --self.animation.animations[self.animation.currentAnim].duration = (self.animation.animations[self.animation.currentAnim].ms * #self.animation.animations[self.animation.currentAnim].frames) / 1000
 
         if self.animation.currentTime >= self.animation.animations[self.animation.currentAnim].duration then
             if self.animation.animations[self.animation.currentAnim].loop == false then
@@ -111,5 +114,6 @@ function Sprite:addAnimation(name, frames, fps, loop)
     --print(name, "("..table.concat(frames, ", ")..")", fps, loop)
     self.animation.animations[name] = {frames = frames, fps = 0, loop = loop}
     self.animation.animations[name].ms = fpsToMs(#frames, fps)
+    self.animation.animations[name].duration = (self.animation.animations[name].ms * #self.animation.animations[name].frames) / 1000
     --print(#frames, fps, self.animation.animations[name].ms, loop)
 end

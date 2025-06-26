@@ -1,11 +1,7 @@
 Utils = {}
 
 DebugCollisions = false
-
-function KeyPressed(key)
-    return love.keyboard.isDown(key)
-end
-
+local justPressed = false
 
 function IsInTable(what, tbl)
     for i=1, #tbl do
@@ -20,11 +16,11 @@ function AddObject(tbl, obj)
     table.insert(tbl, obj)
     local i = #tbl
     obj.index = i
-    print("Adding object: "..i)
+    --print("Adding object: "..i)
 end
 function RemoveObject(tbl, idx)
     table.remove(tbl, idx)
-    print("Removing object: "..idx)
+    --print("Removing object: "..idx)
     UpdateObjectsIndexes()
 end
 function CheckObjectsIndexes()
@@ -82,8 +78,14 @@ end
 function Utils.lerp(initial, final, weight)
     return initial * (1 - weight) + final * weight
 end
+function Utils.inverseLerp(initial, final, weight)
+    return Utils.clamp((weight - initial) / (final - initial))
+end
 function Utils.lerpAngle(initial, final, weight)
-    return initial * (1 - weight) + final * weight
+    local tau = 2 * math.pi
+    local d = math.fmod(final - initial, tau)
+    local difference = math.fmod(2.0 * d, tau - d)
+    return initial + difference * weight
 end
 
 function SaveGame()
