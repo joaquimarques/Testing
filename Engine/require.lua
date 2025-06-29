@@ -3,6 +3,7 @@ function RequireAll()
     require("Engine.object")
     require("Engine.vector")
     require("Engine.input")
+    require("Engine.camera")
     require("Engine.sprite")
     require("Engine.entity")
     

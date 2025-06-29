@@ -88,6 +88,15 @@ function Utils.lerpAngle(initial, final, weight)
     return initial + difference * weight
 end
 
+function Utils.isOutOfBounds(x, y)
+    return x < 0 or x > 192 or y < 0 or y > 192
+end
+
+function Utils.readTextFile(filename)
+    local f, _ = love.filesystem.read(filename)
+    return f
+end
+
 function SaveGame()
 
 end

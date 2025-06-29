@@ -1,3 +1,5 @@
+-- Based on SkyVaultGames tutorial
+-- https://youtu.be/g0hxdBD2rQc?si=mLnooLD6DsTcDkXb
 Input = {}
 
 local keyStates = {}

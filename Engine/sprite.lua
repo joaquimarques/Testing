@@ -52,6 +52,7 @@ function Sprite:destroy(tbl)
     RemoveObject(tbl, self.index)
 end
 
+-- Isso não tá funcionando direito
 local function fpsToMs(frames, fps)
     return (frames / fps) * 1000
 end
