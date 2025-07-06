@@ -5,7 +5,11 @@ Camera = Object:extend()
 
 function Camera:new(x, y, zoom)
     self.x, self.y = x or 0, y or 0
-    self.zoom = zoom or Vector(zoom, zoom) or Vector(1, 1)
+    if type(zoom) == "number" then
+        self.zoom = Vector(zoom, zoom)
+    else
+        self.zoom = zoom or Vector(1, 1)
+    end
     self.width, self.height = VIRTUAL_WITDH / self.zoom.x, VIRTUAL_HEIGHT / self.zoom.y
     self.rotation = 0
     self.layers = {}
@@ -46,13 +50,18 @@ end
 function Camera:clamp(startX, startY, endX, endY)
     self.x = Utils.clamp(self.x, startX, endX-self.width)
     self.y = Utils.clamp(self.y, startY, endY-self.height)
-    print(self.x, self.y)
+    --print(self.x, self.y)
 end
 
 function Camera:setZoom(v)
     self.zoom = v or Vector(1, 1)
+    self:recalibrate()
 end
 
 function Camera:mousePos()
     return Vector(love.mouse.getX()*self.zoom.x + self.x, love.mouse.getY()*self.zoom.y + self.y)    
+end
+
+function Camera:recalibrate()
+    self.width, self.height = VIRTUAL_WITDH / self.zoom.x, VIRTUAL_HEIGHT / self.zoom.y
 end

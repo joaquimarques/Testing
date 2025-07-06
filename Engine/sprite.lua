@@ -79,7 +79,7 @@ function Sprite.draw(self)
         local frameNum = math.floor(self.animation.currentTime / self.animation.animations[self.animation.currentAnim].duration * #self.animation.animations[self.animation.currentAnim].frames) + 1
         frameNum = Utils.clamp(frameNum, 0, #self.animation.animations[self.animation.currentAnim].frames)
         love.graphics.draw(self.animation.spriteSheet, self.animation.quads[self.animation.animations[self.animation.currentAnim].frames[frameNum]], self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
-    else
+    elseif not self.animation.isAnim and self.sprite ~= nil then
         love.graphics.draw(self.sprite, self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
     end
     love.graphics.setColor(1,1,1,1)

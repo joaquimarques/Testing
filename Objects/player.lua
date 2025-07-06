@@ -15,7 +15,7 @@ function Player:new(x, y)
     self.collisionLayer = "player"
     self.collisionMask = {"wall"}
     
-    self.speed = 100
+    self.speed = 125
     self.canShoot = true
     self.shootDelay = 0.15
     self.animTime = 0
@@ -48,6 +48,7 @@ function Player:update(dt)
             self.shootDelay = 0.15
         end
     end
+    
 end
 
 function Player:damage(amount)
@@ -60,4 +61,5 @@ end
 function Player:draw()
     --love.graphics.ellipse("fill", self.x, self.y+60, 75, 15)
     Entity.draw(self)
+    --love.graphics.print(tostring(self.appliedVelocity), self.x-64, self.y)
 end

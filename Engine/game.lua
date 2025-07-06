@@ -1,7 +1,6 @@
 require("Engine.require")
 function StartUpGame()
     Push = require("Lib.push")
-    Hump = require("Lib.hump")
     RequireAll()
 
     VIRTUAL_WITDH, VIRTUAL_HEIGHT = 192, 192
@@ -13,5 +12,6 @@ function StartUpGame()
 
     -- Globals
     Objects = {}
+    PlayerRef = nil
     Score = 0
 end

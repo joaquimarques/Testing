@@ -11,4 +11,5 @@ function RequireAll()
     require("Objects.player")
     require("Objects.sockAndBuskin")
     require("Objects.points")
+    require("Objects.spawner")
 end
