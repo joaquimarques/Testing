@@ -26,8 +26,8 @@ end
 function Player:update(dt)
     Entity.update(self, dt)
 
-    self.velocity = Input.getVector("LEFT", "RIGHT", "UP", "DOWN", true) * self.speed
-    self:applyVelocity(dt)
+    self.velocity = Input.getVector("LEFT", "RIGHT", "UP", "DOWN", true) * self.speed * dt
+    self:applyVelocity()
 
     if self.velocity ~= Vector(0, 0) then
         self.animTime = self.animTime + dt

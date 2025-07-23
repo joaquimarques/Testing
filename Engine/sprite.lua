@@ -14,6 +14,7 @@ function Sprite:new(x, y, spritePath)
     self.scaleX, Sprite.scaleY = 1, 1
     self.rotation = 0
     self.modulate = {r = 1, g = 1, b = 1, a = 1}
+    self.z = 1
     self.animation = {
         spriteSheet = nil,
         isAnim = false,
@@ -117,4 +118,10 @@ function Sprite:addAnimation(name, frames, fps, loop)
     self.animation.animations[name].ms = fpsToMs(#frames, fps)
     self.animation.animations[name].duration = (self.animation.animations[name].ms * #self.animation.animations[name].frames) / 1000
     --print(#frames, fps, self.animation.animations[name].ms, loop)
+end
+
+function Sprite:setZ(z_axis)
+    self.z = z_axis
+    table.sort(Objects, function(a, b) return a.z < b.z end)
+    UpdateObjectsIndexes()
 end

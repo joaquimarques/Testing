@@ -16,6 +16,7 @@ function Spawner:new(x, y, spawnable, automatic, delay)
     self.spawnTimer = self.spawnDelay
     self.ballPos = Vector(0, -4)
     self.timer = 0
+    self.paused = false
 end
 
 function Spawner:update(dt)
@@ -25,7 +26,9 @@ function Spawner:update(dt)
     self.ballPos.y = -7 + math.sin(self.timer*3)*5
 
     if self.automatic then
-        self.spawnTimer = self.spawnTimer - dt
+        if not self.paused then
+           self.spawnTimer = self.spawnTimer - dt
+        end
         if self.spawnTimer <= 0 then
             self.spawnTimer = self.spawnDelay
             self:spawn(self.x, self.y)
@@ -41,10 +44,6 @@ end
 function Spawner:spawn(x, y, ...)
     local s = self.spawnable(self.x+x, self.y+y, ...)
     AddObject(Objects, s)
-
-    if self.spawnable:is(SockAndBuskin) then
-        print("SAB")
-    end
 
     return s
 end

@@ -12,7 +12,7 @@ for i=0, 4 do
 end
 AddObject(Objects, player)
 AddObject(Objects, sAb)
-local s = Spawner(8, 8, "SAB")
+local s = Spawner(8, 8, "SAB", false, 1)
 AddObject(Objects, s)
 
 function love.load()
@@ -40,7 +40,7 @@ function love.update(dt)
     if Input.justPressed("INTERACT") then
         ShowCollisions()
     end
-
+    
     CheckAllCollisions()
     Input.resetKeyStates()
 end

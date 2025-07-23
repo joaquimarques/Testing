@@ -10,7 +10,7 @@ function Entity:new(x, y)
     self.collisionMask = {} -- What you are gonna collide with. {"wall", "ground", "enemy"}
     self.velocity = Vector(0, 0)
     self.group = ""
-    self.solid = false -- Static collision
+    self.collisionOn = true -- Static collision
 
     self.appliedVelocity = Vector(0, 0)
 end
@@ -35,18 +35,16 @@ function Entity:update(dt)
     Sprite.update(self, dt)
 end
 
-function Entity:applyVelocity(dt)
-    self.appliedVelocity.x = self.velocity.x * dt
-    self.appliedVelocity.y = self.velocity.y * dt
-    self.x = self.x + self.appliedVelocity.x
-    self.y = self.y + self.appliedVelocity.y
+function Entity:applyVelocity()
+    self.x = self.x + self.velocity.x
+    self.y = self.y + self.velocity.y
 end
 
 function Entity:draw()
     Sprite.draw(self)
     if DebugCollisions then
-        love.graphics.setColor(1, 0, 0, 1)
-        love.graphics.rectangle("line", self.x+self.hitboxX, self.y+self.hitboxY, self.hitboxW, self.hitboxH)
+        love.graphics.setColor(1, 0, 0, 0.6)
+        love.graphics.rectangle("fill", self.x+self.hitboxX, self.y+self.hitboxY, self.hitboxW, self.hitboxH)
         love.graphics.setColor(1, 1, 1)
     end
 end

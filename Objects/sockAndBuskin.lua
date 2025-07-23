@@ -7,8 +7,6 @@ function SockAndBuskin:new(x, y)
     self:setHitbox(-8, -8, 16, 16)
     self:setScale(1, 1)
     self:setPivot(8, 8)
-    self.collisionLayer = "enemy"
-    self.collisionMask = {"player"}
     
     self.playerReference = PlayerRef
     self.acceleration = 2
@@ -30,24 +28,24 @@ function SockAndBuskin:update(dt)
         --self.dir = Vector(self.playerReference.x - self.x, self.playerReference.y - self.y)
         self.dir = Vector(self.playerReference.x, self.playerReference.y-16) - Vector(self.x, self.y)
         self.dir = self.dir:normalized()
-        self.velocity = self.velocity:moveToward(self.dir * self.maxVel, self.acceleration)
-        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad((self.velocity.x/155)*20), dt*4)
+        self.velocity = self.velocity:moveToward(self.dir * self.maxVel*dt, self.acceleration*dt)
+        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad((self.velocity.x/(self.maxVel*dt))*15), dt*4)
     end
 
     if self.hp <= 0 then
         self:destroy(Objects)
     end
 
-    if PlaceMeeting(self.x+self.hitboxX+self.appliedVelocity.x, self.y+self.hitboxY+self.appliedVelocity.y, self.hitboxW, self.hitboxH, self.playerReference) then
-        --print("Place Meeting!")
-
-        self.velocity = Vector(0, 0)
+    if IsCollidingAheadX(self, Player) then
+        print("X Colliding")
+        self.velocity.x = 0
+    end
+    if IsCollidingAheadY(self, Player) then
+        print("Y Colliding")
+        self.velocity.y = 0
     end
 
-    self:applyVelocity(dt)
-end
-
-function SockAndBuskin:onCollision(other)
+    self:applyVelocity()
 end
 
 function SockAndBuskin:switch(maskNum)

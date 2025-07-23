@@ -1,7 +1,6 @@
 Utils = {}
 
 DebugCollisions = false
-local justPressed = false
 
 function IsInTable(what, tbl)
     for i=1, #tbl do
@@ -74,11 +73,47 @@ function CheckAllCollisions()
     end
 end
 
+function IsColliding(entity, class)
+    local r = false
+    for i, en in ipairs(Objects) do
+        if entity and i ~= entity.index and en:is(class) and CheckCollision(entity, en) then
+            r = true
+        end
+    end
+    return r
+end
+function IsCollidingAheadX(entity, class)
+    local r = false
+    for i, en in ipairs(Objects) do
+        local x1, y1 = entity.x+entity.hitboxX+entity.velocity.x, entity.y+entity.hitboxY
+        local w1, h1 = entity.hitboxW, entity.hitboxH
+        local x2, y2 = en.x+en.hitboxX, en.y+en.hitboxY
+        local w2, h2 = en.hitboxW, en.hitboxH
+        if entity and i ~= entity.index and en:is(class) and CheckRectangleCollision(x1, y1, w1, h1, x2, y2, w2, h2) then
+            r = true
+        end
+    end
+    return r
+end
+function IsCollidingAheadY(entity, class)
+    local r = false
+    for i, en in ipairs(Objects) do
+        local x1, y1 = entity.x+entity.hitboxX, entity.y+entity.hitboxY+entity.velocity.y
+        local w1, h1 = entity.hitboxW, entity.hitboxH
+        local x2, y2 = en.x+en.hitboxX, en.y+en.hitboxY
+        local w2, h2 = en.hitboxW, en.hitboxH
+        if entity and i ~= entity.index and en:is(class) and CheckRectangleCollision(x1, y1, w1, h1, x2, y2, w2, h2) then
+            r = true
+        end
+    end
+    return r
+end
+
 function Utils.createCollider(x, y, w, h)
     local c = Entity(x, y)
     c:setHitbox(0, 0, w, h)
     c.collisionLayer = "wall"
-    c.solid = true
+    c.collisionOn = true
     return c
 end
 
