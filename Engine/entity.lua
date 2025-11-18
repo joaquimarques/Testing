@@ -45,8 +45,13 @@ function Entity:applyVelocity()
     self.y = self.y + self.velocity.y
 end
 
+function Entity:destroy(tbl)
+    RemoveObject(tbl, self.ID)
+end
+
 function Entity:draw()
     Sprite.draw(self)
+    --love.graphics.print(tostring(self.ID), self.x, self.y)
     if DebugCollisions then
         love.graphics.setColor(1, 0, 0, 0.6)
         love.graphics.rectangle("fill", self.x+self.hitboxX, self.y+self.hitboxY, self.hitboxW, self.hitboxH)

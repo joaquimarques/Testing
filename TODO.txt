@@ -6,5 +6,6 @@ X gamemaker collision stuff (make player collide 100%)
 
 X (not tested yet) code line-of-sight functionality
 
-code someway to differenciate pickup entities from normal entities
+entity id system wtf duuuuuuuuuude
 
+code someway to differenciate pickup entities from normal entities

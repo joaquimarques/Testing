@@ -1,6 +1,6 @@
 
 Objects = {}
-local maxEntities = 5000
+local maxEntities = 1000 --3000
 local possibleIDs = {}
 for i=1, maxEntities do
     table.insert(possibleIDs, i)
@@ -8,25 +8,34 @@ end
 
 function AddObject(tbl, obj)
     table.insert(tbl, obj)
-    local i = #tbl
-    obj.index = i
+    --local i = #tbl
+    obj.ID = possibleIDs[1]
+    table.remove(possibleIDs, 1)
 end
-function RemoveObject(tbl, objIndex)
+function RemoveObject(tbl, objID)
     --for i=1, #tbl do
     --    if tbl[i] and tbl[i].index == idx then
     --        tbl[i] = nil
     --    end
     --end
     --local orderIndex = GetObjectActualIndex(objIndex, tbl)
-    table.remove(tbl, objIndex)
+
+    --table.remove(tbl, objIndex)
+    for i=1, #tbl do
+        if tbl[i].ID == objID then
+            table.insert(possibleIDs, objID)
+            table.remove(tbl, i)
+            break
+        end
+    end
     --table.remove(tbl, orderIndex)
     --print(orderIndex)
-    UpdateObjectsIndexes()
+    --UpdateObjectsIndexes()
 end
-function CheckObjectsIndexes()
+function CheckObjectsIDs(tbl)
     print('\n')
-    for _, k in ipairs(Objects) do
-        print(k, k.index)
+    for v, k in ipairs(tbl) do
+        print(v, k, k.ID)
     end
 end
 function UpdateObjectsIndexes()
@@ -150,6 +159,5 @@ function MergeSort(arr, left, right)
 end
 function UpdateObjectsZ()
     --ZInsertionSort()
-    UpdateObjectsIndexes()
     MergeSort(Objects, 1, #Objects)
 end

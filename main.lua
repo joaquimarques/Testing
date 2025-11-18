@@ -14,7 +14,7 @@ for i=0, 5 do
 end
 AddObject(Objects, player)
 AddObject(Objects, sAb)
-local s = Spawner(8, 32, SockAndBuskin, true, 6)
+local s = Spawner(8, 32, SockAndBuskin, false, 6)
 AddObject(Objects, s)
 local chest = Chest(90, 20, Points, 0)
 AddObject(Objects, chest)
@@ -43,7 +43,8 @@ function love.update(dt)
     if Input.justPressed("INTERACT") then
         ShowCollisions()
         UpdateObjectsZ()
-        --ZInsertionSort()
+        CheckObjectsIDs(Objects)
+        --UpdateObjectsZ()
     end
     
     --CheckAllCollisions()
