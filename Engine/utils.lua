@@ -4,33 +4,39 @@ DebugCollisions = false
 
 function IsInTable(what, tbl)
     for i=1, #tbl do
-        if what == tbl[i] then
+        if tbl[i] and what == tbl[i] then
             return true
         end
     end
     return false
 end
-
-function AddObject(tbl, obj)
-    table.insert(tbl, obj)
-    local i = #tbl
-    obj.index = i
-    --print("Adding object: "..i)
+function DeepCloneTable(ogTable)
+    -- http://lua-users.org/wiki/CopyTable
+    local ogType = type(ogTable)
+    local copy
+    if ogType == "table" then
+        copy = {}
+        for ogKey, ogVal in next, ogTable, nil do
+            copy[DeepCloneTable(ogKey)] = DeepCloneTable(ogVal)
+        end
+        setmetatable(copy, DeepCloneTable(getmetatable(ogTable)))
+    else
+        copy = ogTable
+    end
+    return copy
 end
-function RemoveObject(tbl, idx)
-    table.remove(tbl, idx)
-    --print("Removing object: "..idx)
-    UpdateObjectsIndexes()
-end
-function CheckObjectsIndexes()
-    print('\n')
-    for _, k in ipairs(Objects) do
-        print(k, k.index)
+function GetIndexFromTable(what, tbl)
+    for i=1, #tbl do
+        if tbl[i] and what == tbl[i] then
+            return i
+        end
     end
 end
-function UpdateObjectsIndexes()
-    for v, k in ipairs(Objects) do
-        k.index = v
+function GetObjectActualIndex(idx, tbl)
+    for i=1, #tbl do
+        if tbl[i] and tbl[i].index and idx == tbl[i].index then
+            return i
+        end
     end
 end
 
@@ -53,25 +59,25 @@ end
 function ShowCollisions()
     DebugCollisions = not DebugCollisions
 end
-function CheckAllCollisions()
-    for i, entity1 in ipairs(Objects) do
-        for j=i+1, #Objects do
-            local entity2 = Objects[j]
-            if entity2 then
-                if entity1:is(Entity) and entity2:is(Entity) then
-                    if CheckCollision(entity1, entity2) then
-                        if IsInTable(entity2.collisionLayer, entity1.collisionMask) and entity1.hitboxActive then
-                            entity1:onCollision(entity2)
-                        end
-                        if IsInTable(entity1.collisionLayer, entity2.collisionMask) and entity2.hitboxActive then
-                            entity2:onCollision(entity1)
-                        end
-                    end
-                end
-            end
-        end
-    end
-end
+--function CheckAllCollisions()
+--    for i, entity1 in ipairs(Objects) do
+--        for j=i+1, #Objects do
+--            local entity2 = Objects[j]
+--            if entity2 then
+--                if entity1:is(Entity) and entity2:is(Entity) then
+--                    if CheckCollision(entity1, entity2) then
+--                        if IsInTable(entity2.collisionLayer, entity1.collisionMask) and entity1.hitboxActive then
+--                            entity1:onCollision(entity2)
+--                        end
+--                        if IsInTable(entity1.collisionLayer, entity2.collisionMask) and entity2.hitboxActive then
+--                            entity2:onCollision(entity1)
+--                        end
+--                    end
+--                end
+--            end
+--        end
+--    end
+--end
 
 function IsColliding(entity, class)
     local r = false
@@ -90,7 +96,9 @@ function IsCollidingAheadX(entity, class)
         local x2, y2 = en.x+en.hitboxX, en.y+en.hitboxY
         local w2, h2 = en.hitboxW, en.hitboxH
         if entity and i ~= entity.index and en:is(class) and CheckRectangleCollision(x1, y1, w1, h1, x2, y2, w2, h2) then
-            r = true
+            if en.collisionOn then
+                r = true
+            end
         end
     end
     return r
@@ -103,10 +111,37 @@ function IsCollidingAheadY(entity, class)
         local x2, y2 = en.x+en.hitboxX, en.y+en.hitboxY
         local w2, h2 = en.hitboxW, en.hitboxH
         if entity and i ~= entity.index and en:is(class) and CheckRectangleCollision(x1, y1, w1, h1, x2, y2, w2, h2) then
+            if en.collisionOn then
+                r = true
+            end
+        end
+    end
+    return r
+end
+function IsOverlappingValue(x, y, w, h, class)
+    local r = false
+    for i, en in ipairs(Objects) do
+        if en and en:is(Player)==false and en:is(class) and en.collisionOn and CheckRectangleCollision(x, y, w, h, en.x+en.hitboxX, en.y+en.hitboxY, en.hitboxW, en.hitboxH) then
             r = true
         end
     end
     return r
+end
+function IsOverlapping(entity, class)
+    local r = false
+    for i, en in ipairs(Objects) do
+        if entity and i ~= entity.index and en:is(class) and CheckCollision(entity, en) then
+            r = true
+        end
+    end
+    return r
+end
+function IsOverlappingClass(entity, class, func)
+    for i, en in ipairs(Objects) do
+        if entity and i ~= entity.index and en:is(class) and CheckCollision(entity, en) then
+            func(en)
+        end
+    end
 end
 
 function Utils.createCollider(x, y, w, h)
@@ -118,10 +153,10 @@ function Utils.createCollider(x, y, w, h)
 end
 
 function Utils.radToDeg(rad)
-    return rad * 180/math.pi
+    return rad * 180 / math.pi
 end
 function Utils.degToRad(deg)
-    return deg * math.pi/180
+    return deg * math.pi / 180
 end
 
 function Utils.clamp(number, min, max)
@@ -140,9 +175,44 @@ function Utils.lerpAngle(initial, final, weight)
     local difference = math.fmod(2.0 * d, tau - d)
     return initial + difference * weight
 end
+function Utils.sign(x)
+    local y = 0
+    if x < 0 then
+        y = -1
+    elseif x > 0 then
+        y = 1
+    else
+        y = 0
+    end
+    return y
+end
 
 function Utils.isOutOfBounds(x, y, camera)
     return x < camera.x or x > camera.x+camera.width or y < camera.y or y > camera.y+camera.height
+end
+function Utils.lineIntersection(x1,y1,x2,y2, x3,y3,x4,y4)
+    -- https://www.jeffreythompson.org/collision-detection/line-line.php
+    local inter = false
+    local uA = ((x4-x3)*(y1-y3) - (y4-y3)*(x1-x3)) / ((y4-y3)*(x2-x1) - (x4-x3)*(y2-y1))
+    local uB = ((x2-x1)*(y1-y3) - (y2-y1)*(x1-x3)) / ((y4-y3)*(x2-x1) - (x4-x3)*(y2-y1))
+    if uA >= 0 and uA <= 1 and uB >= 0 and uB <= 1 then
+        --local intersecX = x1 + (uA * (x2-x1))
+        --local intersecY = y1 + (uA * (y2-y1))
+        -- ^ I can use the intersection position if I want to
+        inter = true
+    end
+    return inter
+end
+function Utils.lineOfSight(x1,y1,x2,y2, rx,ry,rw,rh)
+    local lineofsight = false
+    local top = Utils.lineIntersection(x1,y1,x2,y2, rx,ry,rx+rw,ry)
+    local bottom = Utils.lineIntersection(x1,y1,x2,y2, rx,ry+rh,rx+rw,ry+rh)
+    local left = Utils.lineIntersection(x1,y1,x2,y2, rx,ry,rx,ry+rh)
+    local right = Utils.lineIntersection(x1,y1,x2,y2, rx+rw,ry,rx+rw,ry+rh)
+    if top or bottom or left or right then
+        lineofsight = true
+    end
+    return lineofsight
 end
 
 function Utils.readTextFile(filename)

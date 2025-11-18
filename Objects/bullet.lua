@@ -11,7 +11,7 @@ function Bullet:new(x, y)
   self.collisionMask = {"enemy"}
 
   self:setupAnimation(love.graphics.newImage("Assets/cross.png"), 3, 1)
-  self:addAnimation("CROSS", {1, 2, 3, 2}, 24, true)
+  self:addAnimation("CROSS", {1, 2, 3, 2}, 6, true)
   self.animation:play("CROSS")
 
   self.speed = 200
@@ -22,7 +22,7 @@ function Bullet:update(dt)
   self.velocity.y = -self.speed*dt
   self:applyVelocity()
 
-  if self.y < -20 then
+  if self.y < -192 then
     self:destroy(Objects)
   end
 end

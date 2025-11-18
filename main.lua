@@ -7,26 +7,29 @@ local player = Player(96, 96)
 PlayerRef = player
 local sAb = SockAndBuskin(96, 0)
 local camera = Camera(0, 0, 1)
-for i=0, 4 do
-    AddObject(Objects, Points(8 + 16*i, 8))
+for i=0, 5 do
+    local p = Points(8 + 16*i, 8)
+    AddObject(Objects, p)
+    --print(p)
 end
 AddObject(Objects, player)
 AddObject(Objects, sAb)
-local s = Spawner(8, 8, "SAB", false, 1)
+local s = Spawner(8, 32, SockAndBuskin, true, 6)
 AddObject(Objects, s)
+local chest = Chest(90, 20, Points, 0)
+AddObject(Objects, chest)
 
 function love.load()
     -- Wall test
-    local w = Utils.createCollider(32, 0, 5, 192)
+    local w = Utils.createCollider(32, 80, 5, 112)
     w.draw = function ()
-        love.graphics.rectangle("fill", w.x, w.y, 5, 192)
+        love.graphics.rectangle("fill", w.x, w.y, 5, 112)
         Entity.draw(w)
     end
-    --AddObject(Objects, w)
+    AddObject(Objects, w)
 end
 
 function love.update(dt)
-
     camera:follow(player.x, player.y, true, dt, 10)
     camera:clamp(0, -192, 192, 192)
 
@@ -39,30 +42,33 @@ function love.update(dt)
 
     if Input.justPressed("INTERACT") then
         ShowCollisions()
+        UpdateObjectsZ()
+        --ZInsertionSort()
     end
     
-    CheckAllCollisions()
+    --CheckAllCollisions()
     Input.resetKeyStates()
 end
 
 function love.draw()
     Push:start()
         camera:start()
-            love.graphics.setColor(1, 1, 1, 1)
-            love.graphics.setFont(love.graphics.newFont("Assets/Igiari.ttf", 16))
+            -- everything that's not camera fixed must be drawn in here
             love.graphics.setColor(0, 1, 0.5, 1)
             love.graphics.ellipse("fill", 96, -96, 8, 12)
             love.graphics.setColor(1, 1, 1, 1)
-            --love.graphics.print(tostring(Score), 96, 192-20, 0, 1, 1)
-
-            --player:draw()
+            
+            --UpdateObjectsZ()
             for i=1, #Objects do
                 if Objects[i] then
                     Objects[i]:draw()
                 end
             end
         camera:finish()
-
+        
+        -- UI and other camera fixed things must be drawn outside
+        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.setFont(love.graphics.newFont("Assets/Igiari.ttf", 16))
         love.graphics.printf(tostring(Score), 96, 172, 300, "center", 0, 1, 1, 150)
 
     Push:finish()

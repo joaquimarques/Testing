@@ -14,6 +14,7 @@ function SockAndBuskin:new(x, y)
     self.dir = Vector(0, 0)
     self.current_mask = math.random(0, 1)
     self.hp = 10
+    self.chaseMode = true
 
     self:setupAnimation(love.graphics.newImage("Assets/sock_and_buskin.png"), 2, 1)
     self:addAnimation("SOCK", {1}, 1, false)
@@ -24,25 +25,24 @@ end
 function SockAndBuskin:update(dt)
     Entity.update(self, dt)
 
-    if self.playerReference then
+    if self.playerReference and self.chaseMode then
         --self.dir = Vector(self.playerReference.x - self.x, self.playerReference.y - self.y)
         self.dir = Vector(self.playerReference.x, self.playerReference.y-16) - Vector(self.x, self.y)
         self.dir = self.dir:normalized()
         self.velocity = self.velocity:moveToward(self.dir * self.maxVel*dt, self.acceleration*dt)
         self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad((self.velocity.x/(self.maxVel*dt))*15), dt*4)
+    else
+        self.velocity = Utils.lerp(self.velocity, Vector(0, 0), dt*2)
+        self.rotation = Utils.lerpAngle(self.rotation, 0, dt)
     end
+
+    IsOverlappingClass(self, Bullet, function (en)
+        en:destroy(Objects)
+        self.hp = self.hp - 1
+    end)
 
     if self.hp <= 0 then
         self:destroy(Objects)
-    end
-
-    if IsCollidingAheadX(self, Player) then
-        print("X Colliding")
-        self.velocity.x = 0
-    end
-    if IsCollidingAheadY(self, Player) then
-        print("Y Colliding")
-        self.velocity.y = 0
     end
 
     self:applyVelocity()

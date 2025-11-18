@@ -5,12 +5,14 @@ function Entity:new(x, y)
     Sprite.new(self, x, y)
     
     Entity.setHitbox(self, 0, 0, 16, 16)
+    self.ID = 0
     self.hitboxActive = true
     self.collisionLayer = "" -- What you are. "player", "enemy", "projectile".
     self.collisionMask = {} -- What you are gonna collide with. {"wall", "ground", "enemy"}
     self.velocity = Vector(0, 0)
     self.group = ""
-    self.collisionOn = true -- Static collision
+    self.collisionOn = false -- Static collision
+    self.ySort = true
 
     self.appliedVelocity = Vector(0, 0)
 end
@@ -33,6 +35,9 @@ end
 
 function Entity:update(dt)
     Sprite.update(self, dt)
+    if self.ySort then
+        self.z = -math.floor(self.y)
+    end
 end
 
 function Entity:applyVelocity()
@@ -45,6 +50,8 @@ function Entity:draw()
     if DebugCollisions then
         love.graphics.setColor(1, 0, 0, 0.6)
         love.graphics.rectangle("fill", self.x+self.hitboxX, self.y+self.hitboxY, self.hitboxW, self.hitboxH)
+        love.graphics.setColor(0, 0, 1, 0.6)
+        love.graphics.circle("fill", self.x, self.y, 1)
         love.graphics.setColor(1, 1, 1)
     end
 end

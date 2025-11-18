@@ -10,8 +10,8 @@ function Points:new(x, y)
     self.collisionLayer = "item"
     self.collisionMask = {"player"}
     self:setupAnimation(love.graphics.newImage("Assets/math.png"), 3, 2)
-    self:addAnimation("PLUS", {1, 2, 3, 2}, 16, true)
-    self:addAnimation("MINUS", {4, 5, 6, 5}, 16, true)
+    self:addAnimation("PLUS", {1, 2, 3, 2}, 4, true)
+    self:addAnimation("MINUS", {4, 5, 6, 5}, 4, true)
 
     local a = {[1] = 100, [2] = -100}
     self.points = a[math.random(1, 2)]
@@ -22,7 +22,13 @@ function Points:new(x, y)
     end
 end
 
-function Points:onCollision(other)
-    Score = Score + self.points
-    self:destroy(Objects)
+function Points:update(dt)
+    Entity.update(self, dt)
+    IsOverlappingClass(self, Player, function ()
+        Score = Score + self.points
+        self:destroy(Objects)
+    end)
+end
+
+function Points:onCollision(other) 
 end

@@ -2,31 +2,44 @@
 Player = Entity:extend()
 
 local function simpleAnim(self)
-    self.scaleY = 1 + math.sin(self.animTime*10) * 0.25
-    self.scaleX = 1 - math.sin(self.animTime*10) * 0.25
+    self.scaleY = 1 + math.sin(self.animTime*9) * 0.25
+    self.scaleX = 1 - math.sin(self.animTime*9) * 0.25
 end
 
 function Player:new(x, y)
     Entity.new(self, x, y)
-    self:setHitbox(-8, -12, 16, 12)
+    self:setHitbox(-6, -6, 12, 6)
     self:setSprite("Assets/player.png")
     self:setPivot(8, 32)
     --self:setScale(2, 2)
     self.collisionLayer = "player"
     self.collisionMask = {"wall"}
     
+    self.hp = 20
     self.speed = 125
     self.canShoot = true
-    self.shootDelay = 0.15
+    self.shootDelay = 0.01
     self.animTime = 0
     simpleAnim(self)
-    self.hp = 20
 end
 
 function Player:update(dt)
     Entity.update(self, dt)
 
     self.velocity = Input.getVector("LEFT", "RIGHT", "UP", "DOWN", true) * self.speed * dt
+    if IsCollidingAheadX(self, Entity) then
+        while IsOverlappingValue(self.x+self.hitboxX+Utils.sign(self.velocity.x)*0.5, self.y+self.hitboxY, self.hitboxW, self.hitboxH, Entity) == false do
+            self.x = self.x + Utils.sign(self.velocity.x)*0.5
+        end
+        self.velocity.x = 0
+    end
+    --print(self.z)
+    if IsCollidingAheadY(self, Entity) then
+        while IsOverlappingValue(self.x+self.hitboxX, self.y+self.hitboxY+Utils.sign(self.velocity.y)*0.5, self.hitboxW, self.hitboxH, Entity) == false do
+            self.y = self.y + Utils.sign(self.velocity.y)*0.5
+        end
+        self.velocity.y = 0
+    end
     self:applyVelocity()
 
     if self.velocity ~= Vector(0, 0) then
@@ -45,7 +58,7 @@ function Player:update(dt)
         self.shootDelay = self.shootDelay - dt
         if self.shootDelay <= 0 then
             self.canShoot = true
-            self.shootDelay = 0.15
+            self.shootDelay = 0.01
         end
     end
     

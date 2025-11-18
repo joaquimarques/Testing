@@ -1,29 +1,30 @@
+---@class Spawner: Entity
 Spawner = Entity:extend()
 
 function Spawner:new(x, y, spawnable, automatic, delay)
     Entity.new(self, x, y)
     self:setSprite("Assets/spawner_base.png")
-    self:setPivot(8, 8)
-    self:setHitbox(-8, -8, 16, 16)
+    self:setPivot(8, 16)
+    self:setHitbox(-7, -10, 14, 10)
+    self.collisionOn = true
 
-    self.spawnablesTable = {
-        ["SAB"] = SockAndBuskin,
-        ["POINTS"] = Points
-    }
-    self.spawnable = self.spawnablesTable[spawnable]
+    self.spawnable = spawnable
     self.automatic = automatic or false
     self.spawnDelay = delay or 1
     self.spawnTimer = self.spawnDelay
-    self.ballPos = Vector(0, -4)
+    self.ballPos = Vector(0, 0)
     self.timer = 0
     self.paused = false
+    self.spawnSound = love.audio.newSource('Assets/spawn_sfx.wav', 'static')
+    self.spawnSound:setVolume(0.25)
+    self.hp = 8
 end
 
 function Spawner:update(dt)
     Entity.update(self, dt)
     self.timer = self.timer + dt
-    self.ballPos.x = math.cos(self.timer*9)*2.5
-    self.ballPos.y = -7 + math.sin(self.timer*3)*5
+    self.ballPos.x = -8 + math.cos(self.timer*2)*2
+    self.ballPos.y = -25 + math.sin(self.timer*4)*5
 
     if self.automatic then
         if not self.paused then
@@ -34,17 +35,27 @@ function Spawner:update(dt)
             self:spawn(self.x, self.y)
         end
     end
+
+    IsOverlappingClass(self, Bullet, function(en)
+        self.hp = self.hp - 1
+        en:destroy(Objects)
+        end)
+
+    if self.hp <= 0 then
+        self:destroy(Objects)
+    end
 end
 
 function Spawner:draw()
     Entity.draw(self)
-    love.graphics.draw(love.graphics.newImage("Assets/spawner_ball.png"), self.ballPos.x, self.ballPos.y)
+    love.graphics.draw(love.graphics.newImage("Assets/spawner_ball.png"), self.x+self.ballPos.x, self.y+self.ballPos.y)
 end
 
 function Spawner:spawn(x, y, ...)
-    local s = self.spawnable(self.x+x, self.y+y, ...)
+    self.spawnSound:stop()
+    self.spawnSound:play()
+    local s = self.spawnable(x, y, ...)
     AddObject(Objects, s)
-
     return s
 end
 

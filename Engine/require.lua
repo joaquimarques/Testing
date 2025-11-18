@@ -1,4 +1,5 @@
 function RequireAll()
+    require("Engine.entityManager")
     require("Engine.utils")
     require("Engine.object")
     require("Engine.vector")
@@ -12,4 +13,5 @@ function RequireAll()
     require("Objects.sockAndBuskin")
     require("Objects.points")
     require("Objects.spawner")
+    require("Objects.chest")
 end

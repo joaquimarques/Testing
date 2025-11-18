@@ -1,0 +1,10 @@
+X (kinda?) reliable way to do z sorting
+
+fix y sorting
+
+X gamemaker collision stuff (make player collide 100%)
+
+X (not tested yet) code line-of-sight functionality
+
+code someway to differenciate pickup entities from normal entities
+

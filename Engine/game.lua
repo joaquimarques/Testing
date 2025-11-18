@@ -9,9 +9,11 @@ function StartUpGame()
 
     love.math.setRandomSeed(os.clock())
     math.randomseed(os.clock())
+    math.randomseed(os.clock())
+    math.randomseed(os.clock())
 
     -- Globals
-    Objects = {}
     PlayerRef = nil
     Score = 0
+    Gamestates = {MENU = 0, PAUSED = 1, GAMEPLAY = 2, SHOP = 3}
 end
