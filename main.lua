@@ -8,10 +8,9 @@ local player = Player(96, 96)
 PlayerRef = player
 local sAb = SockAndBuskin(96, 0)
 local camera = Camera(0, 0, 1)
-for i=0, 5 do
+for i=0, 4 do
     local p = Points(8 + 16*i, 8)
     AddObject(Objects, p)
-    --print(p)
 end
 AddObject(Objects, player)
 AddObject(Objects, sAb)
