@@ -75,7 +75,6 @@ function love.load()
         Entity.draw(w)
     end
     AddObject(Objects, w)
-    print(Utils.moveToward(0, 1, 0.4))
 end
 
 function love.update(dt)
@@ -94,12 +93,6 @@ function love.update(dt)
     end
     
     Input.resetKeyStates()
-end
-
-function love.keypressed(key)
-    if key == 'x' then
-        print("X")
-    end
 end
 
 function love.draw()

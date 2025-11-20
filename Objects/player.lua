@@ -28,7 +28,7 @@ function Player:update(dt)
     else
         self.velocity = Utils.lerp(self.velocity, Vector(0, 0), self.friction*dt)
     end
-    print(self.velocity)
+    --print(self.velocity)
     if IsCollidingAheadX(self, Entity) then
         while IsOverlappingValue(self.x+self.hitboxX+Utils.sign(self.velocity.x)*0.5, self.y+self.hitboxY, self.hitboxW, self.hitboxH, Entity) == false do
             self.x = self.x + Utils.sign(self.velocity.x)*0.5
@@ -52,7 +52,7 @@ function Player:update(dt)
         self.scaleX = Utils.lerp(self.scaleX, 1, dt*10)
         self.scaleY = Utils.lerp(self.scaleY, 1, dt*10)
     end
-    self.rotation = Utils.degToRad(20 * self.velocity.x)
+    self.rotation = Utils.degToRad(17 * self.velocity.x)
 
     if Input.justPressed("SHOOT") and self.canShoot then
         self.canShoot = false
