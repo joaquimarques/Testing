@@ -14,7 +14,7 @@ for i=0, 5 do
 end
 AddObject(Objects, player)
 AddObject(Objects, sAb)
-local s = Spawner(8, 32, SockAndBuskin, false, 6)
+local s = Spawner(8, 32, SockAndBuskin, true, 6.5)
 AddObject(Objects, s)
 local chest = Chest(90, 20, Points, 0)
 AddObject(Objects, chest)
@@ -27,12 +27,14 @@ function love.load()
         Entity.draw(w)
     end
     AddObject(Objects, w)
+    print(Utils.moveToward(0, 1, 0.4))
 end
 
 function love.update(dt)
     camera:follow(player.x, player.y, true, dt, 10)
     camera:clamp(0, -192, 192, 192)
 
+    --print(dt)
     for i=1, #Objects do
         if Objects[i] then -- The obj destroy problem fixed with a simple "if".
         -- Checks it isn't a nil value
@@ -59,7 +61,7 @@ function love.draw()
             love.graphics.ellipse("fill", 96, -96, 8, 12)
             love.graphics.setColor(1, 1, 1, 1)
             
-            --UpdateObjectsZ()
+            UpdateObjectsZ()
             for i=1, #Objects do
                 if Objects[i] then
                     Objects[i]:draw()
@@ -70,6 +72,7 @@ function love.draw()
         -- UI and other camera fixed things must be drawn outside
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.setFont(love.graphics.newFont("Assets/Igiari.ttf", 16))
+        love.graphics.print("FPS: "..love.timer.getFPS(), 2, 2)
         love.graphics.printf(tostring(Score), 96, 172, 300, "center", 0, 1, 1, 150)
 
     Push:finish()

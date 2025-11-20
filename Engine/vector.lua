@@ -37,10 +37,10 @@ function Vector:moveToward(to, dt)
     local v = self
     local v2 = to - v
     local len = v2:len()
-    if len <= dt then
+    if len <= dt or len == 0 then
         return to
     else
-        return v + (v2 / len) * dt
+        return v + v2 / len * dt
     end
 end
 

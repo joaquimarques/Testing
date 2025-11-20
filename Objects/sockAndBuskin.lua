@@ -9,8 +9,8 @@ function SockAndBuskin:new(x, y)
     self:setPivot(8, 8)
     
     self.playerReference = PlayerRef
-    self.acceleration = 2
-    self.maxVel = 155
+    self.acceleration = 1.1
+    self.maxVel = 140
     self.dir = Vector(0, 0)
     self.current_mask = math.random(0, 1)
     self.hp = 10
@@ -27,10 +27,12 @@ function SockAndBuskin:update(dt)
 
     if self.playerReference and self.chaseMode then
         --self.dir = Vector(self.playerReference.x - self.x, self.playerReference.y - self.y)
-        self.dir = Vector(self.playerReference.x, self.playerReference.y-16) - Vector(self.x, self.y)
+        self.dir = Vector(self.playerReference.x+math.random(-10, 10), self.playerReference.y-16+math.random(-10, 10)) - Vector(self.x, self.y)
         self.dir = self.dir:normalized()
-        self.velocity = self.velocity:moveToward(self.dir * self.maxVel*dt, self.acceleration*dt)
-        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad((self.velocity.x/(self.maxVel*dt))*15), dt*4)
+        self.velocity = self.velocity:moveToward(self.dir * self.maxVel * dt, self.acceleration * dt)
+        --self.velocity = Utils.lerp(self.velocity, self.dir * self.maxVel * dt, self.acceleration * dt)
+        print(self.velocity)
+        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad((self.velocity.x/(self.maxVel*dt))*30), self.acceleration*dt)
     else
         self.velocity = Utils.lerp(self.velocity, Vector(0, 0), dt*2)
         self.rotation = Utils.lerpAngle(self.rotation, 0, dt)

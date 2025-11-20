@@ -186,6 +186,14 @@ function Utils.sign(x)
     end
     return y
 end
+function Utils.moveToward(initial, final, weight)
+    local dif = final - initial
+    local a = initial + Utils.sign(dif) * weight
+    if math.abs(dif) <= weight then
+        a = final
+    end
+    return a
+end
 
 function Utils.isOutOfBounds(x, y, camera)
     return x < camera.x or x > camera.x+camera.width or y < camera.y or y > camera.y+camera.height

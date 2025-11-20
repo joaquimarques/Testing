@@ -1,11 +1,15 @@
-X (kinda?) reliable way to do z sorting
+X reliable way to do z sorting
 
-fix y sorting
+X fix y sorting
 
 X gamemaker collision stuff (make player collide 100%)
 
 X (not tested yet) code line-of-sight functionality
 
-entity id system wtf duuuuuuuuuude
+X entity id system wtf duuuuuuuuuude
+
+try to fix or work around the delta time thing
+
+code player line of sight interaction with collectables
 
 code someway to differenciate pickup entities from normal entities

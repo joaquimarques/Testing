@@ -1,11 +1,6 @@
 ---@class Player: Entity
 Player = Entity:extend()
 
-local function simpleAnim(self)
-    self.scaleY = 1 + math.sin(self.animTime*9) * 0.25
-    self.scaleX = 1 - math.sin(self.animTime*9) * 0.25
-end
-
 function Player:new(x, y)
     Entity.new(self, x, y)
     self:setHitbox(-6, -6, 12, 6)
@@ -20,7 +15,6 @@ function Player:new(x, y)
     self.canShoot = true
     self.shootDelay = 0.01
     self.animTime = 0
-    simpleAnim(self)
 end
 
 function Player:update(dt)
@@ -44,10 +38,13 @@ function Player:update(dt)
 
     if self.velocity ~= Vector(0, 0) then
         self.animTime = self.animTime + dt
-        simpleAnim(self)
+        self.scaleY = 1 + math.sin(self.animTime*9) * 0.25
+        self.scaleX = 1 - math.sin(self.animTime*9) * 0.25
+        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad(10)*Utils.sign(self.velocity.x), dt*3)
     else
-        self.scaleX = Utils.lerp(self.scaleX, 1, dt*15)
-        self.scaleY = Utils.lerp(self.scaleY, 1, dt*15)
+        self.scaleX = Utils.lerp(self.scaleX, 1, dt*10)
+        self.scaleY = Utils.lerp(self.scaleY, 1, dt*10)
+        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad(0), dt*4)
     end
 
     if Input.justPressed("SHOOT") and self.canShoot then
