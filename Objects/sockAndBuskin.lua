@@ -13,7 +13,7 @@ function SockAndBuskin:new(x, y)
     self.maxVel = 140
     self.dir = Vector(0, 0)
     self.current_mask = math.random(0, 1)
-    self.hp = 10
+    self.hp = 7
     self.chaseMode = true
 
     self:setupAnimation(love.graphics.newImage("Assets/sock_and_buskin.png"), 2, 1)

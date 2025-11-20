@@ -6,13 +6,12 @@ function Player:new(x, y)
     self:setHitbox(-6, -6, 12, 6)
     self:setSprite("Assets/player.png")
     self:setPivot(8, 32)
-    --self:setScale(2, 2)
     self.collisionLayer = "player"
     self.collisionMask = {"wall"}
     
     self.hp = 20
-    self.maxSpeed = 110
-    self.acceleration = 7
+    self.maxSpeed = 125
+    self.acceleration = 8
     self.friction = 10
     self.canShoot = true
     self.shootDelay = 0.01
@@ -35,7 +34,6 @@ function Player:update(dt)
         end
         self.velocity.x = 0
     end
-    --print(self.z)
     if IsCollidingAheadY(self, Entity) then
         while IsOverlappingValue(self.x+self.hitboxX, self.y+self.hitboxY+Utils.sign(self.velocity.y)*0.5, self.hitboxW, self.hitboxH, Entity) == false do
             self.y = self.y + Utils.sign(self.velocity.y)*0.5
@@ -44,15 +42,16 @@ function Player:update(dt)
     end
     self:applyVelocity()
 
-    if self.velocity ~= Vector(0, 0) or self.velocity ~= Vector(-0, -0) then
-        self.animTime = self.animTime + dt
-        self.scaleY = 1 + math.sin(self.animTime*9) * 0.22
-        self.scaleX = 1 - math.sin(self.animTime*9) * 0.22
-    else
+    print(self.velocity)
+    if self.velocity.x < 0.1 and self.velocity.x > -0.1 and self.velocity.y < 0.1 and self.velocity.y > -0.1 then
         self.scaleX = Utils.lerp(self.scaleX, 1, dt*10)
         self.scaleY = Utils.lerp(self.scaleY, 1, dt*10)
+    else
+        self.animTime = self.animTime + dt
+        self.scaleY = 1 + math.sin(self.animTime*10) * 0.22
+        self.scaleX = 1 - math.sin(self.animTime*10) * 0.22
     end
-    self.rotation = Utils.degToRad(17 * self.velocity.x)
+    self.rotation = Utils.degToRad(10 * self.velocity.x)
 
     if Input.justPressed("SHOOT") and self.canShoot then
         self.canShoot = false

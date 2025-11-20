@@ -4,22 +4,29 @@ Input = {}
 
 local keyStates = {}
 local keyBinds = {
-    ["RIGHT"] = "d",
-    ["LEFT"] = "a",
-    ["DOWN"] = "s",
-    ["UP"] = "w",
+    ["RIGHT"] = {"d", "right"},
+    ["LEFT"] = {"a", "left"},
+    ["DOWN"] = {"s", "down"},
+    ["UP"] = {"w", "up"},
 
-    ["SHOOT"] = "j",
-    ["INTERACT"] = "k"
+    ["SHOOT"] = {"j", "x"},
+    ["INTERACT"] = {"k", "z"}
 }
 
-local function actionToKey(actionName)
+local function actionToKeys(actionName)
     return keyBinds[actionName]
 end
 
 function Input.pressed(action)
-    local key = actionToKey(action)
-    return love.keyboard.isDown(key)
+    local keys = actionToKeys(action)
+    local pressed = false
+    for i=1, #keys do
+        if love.keyboard.isDown(keys[i]) then
+            pressed = true
+        end
+    end
+    return pressed
+    --return love.keyboard.isDown(key)
 end
 
 function Input.justPressed(key)
