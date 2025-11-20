@@ -8,8 +8,10 @@ X (not tested yet) code line-of-sight functionality
 
 X entity id system wtf duuuuuuuuuude
 
-try to fix or work around the delta time thing
+X (I GUESS?????) try to fix or work around the delta time thing
 
 code player line of sight interaction with collectables
 
 code someway to differenciate pickup entities from normal entities
+
+find what way is best for levels

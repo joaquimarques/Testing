@@ -11,7 +11,9 @@ function Player:new(x, y)
     self.collisionMask = {"wall"}
     
     self.hp = 20
-    self.speed = 125
+    self.maxSpeed = 110
+    self.acceleration = 7
+    self.friction = 10
     self.canShoot = true
     self.shootDelay = 0.01
     self.animTime = 0
@@ -20,7 +22,13 @@ end
 function Player:update(dt)
     Entity.update(self, dt)
 
-    self.velocity = Input.getVector("LEFT", "RIGHT", "UP", "DOWN", true) * self.speed * dt
+    local v = Input.getVector("LEFT", "RIGHT", "UP", "DOWN", true)*dt
+    if v ~= Vector(0, 0) then
+        self.velocity = Utils.lerp(self.velocity, v*self.maxSpeed, self.acceleration*dt)
+    else
+        self.velocity = Utils.lerp(self.velocity, Vector(0, 0), self.friction*dt)
+    end
+    print(self.velocity)
     if IsCollidingAheadX(self, Entity) then
         while IsOverlappingValue(self.x+self.hitboxX+Utils.sign(self.velocity.x)*0.5, self.y+self.hitboxY, self.hitboxW, self.hitboxH, Entity) == false do
             self.x = self.x + Utils.sign(self.velocity.x)*0.5
@@ -36,20 +44,19 @@ function Player:update(dt)
     end
     self:applyVelocity()
 
-    if self.velocity ~= Vector(0, 0) then
+    if self.velocity ~= Vector(0, 0) or self.velocity ~= Vector(-0, -0) then
         self.animTime = self.animTime + dt
-        self.scaleY = 1 + math.sin(self.animTime*9) * 0.25
-        self.scaleX = 1 - math.sin(self.animTime*9) * 0.25
-        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad(10)*Utils.sign(self.velocity.x), dt*3)
+        self.scaleY = 1 + math.sin(self.animTime*9) * 0.22
+        self.scaleX = 1 - math.sin(self.animTime*9) * 0.22
     else
         self.scaleX = Utils.lerp(self.scaleX, 1, dt*10)
         self.scaleY = Utils.lerp(self.scaleY, 1, dt*10)
-        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad(0), dt*4)
     end
+    self.rotation = Utils.degToRad(20 * self.velocity.x)
 
     if Input.justPressed("SHOOT") and self.canShoot then
         self.canShoot = false
-        AddObject(Objects, Bullet(self.x, self.y-8))
+        AddObject(Objects, Bullet(self.x, self.y-16))
     end
     if not self.canShoot then
         self.shootDelay = self.shootDelay - dt
