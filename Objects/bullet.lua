@@ -19,8 +19,8 @@ function Bullet:new(x, y)
 end
 function Bullet:update(dt)
   Entity.update(self, dt)
-  self.velocity.y = -self.speed*dt
-  self:applyVelocity()
+  self.velocity.y = -self.speed
+  self:applyVelocity(dt)
 
   if self.y < -192 then
     self:destroy(Objects)

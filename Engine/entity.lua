@@ -40,9 +40,9 @@ function Entity:update(dt)
     end
 end
 
-function Entity:applyVelocity()
-    self.x = self.x + self.velocity.x
-    self.y = self.y + self.velocity.y
+function Entity:applyVelocity(dt)
+    self.x = self.x + self.velocity.x * dt
+    self.y = self.y + self.velocity.y * dt
 end
 
 function Entity:destroy(tbl)

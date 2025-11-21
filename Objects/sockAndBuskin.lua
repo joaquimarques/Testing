@@ -4,12 +4,13 @@ SockAndBuskin = Entity:extend()
 function SockAndBuskin:new(x, y)
     Entity.new(self, x, y)
     self:setSprite("Assets/sock_and_buskin.png")
-    self:setHitbox(-8, -8, 16, 16)
+    self:setHitbox(-5, -8, 10, 8)
     self:setScale(1, 1)
-    self:setPivot(8, 8)
+    self:setPivot(8, 14)
+    self:setOffset(0, -10)
     
     self.playerReference = PlayerRef
-    self.acceleration = 1.25
+    self.acceleration = 20
     self.maxVel = 140
     self.dir = Vector(0, 0)
     self.current_mask = math.random(0, 1)
@@ -26,14 +27,13 @@ function SockAndBuskin:update(dt)
     Entity.update(self, dt)
 
     if self.playerReference and self.chaseMode then
-        --self.dir = Vector(self.playerReference.x - self.x, self.playerReference.y - self.y)
-        self.dir = Vector(self.playerReference.x+math.random(-10, 10), self.playerReference.y-16+math.random(-10, 10)) - Vector(self.x, self.y)
+        self.dir = Vector(self.playerReference.x, self.playerReference.y) - Vector(self.x, self.y)
         self.dir = self.dir:normalized()
-        self.velocity = self.velocity:moveToward(self.dir * self.maxVel * dt, self.acceleration * dt)
-        --self.velocity = Utils.lerp(self.velocity, self.dir * self.maxVel * dt, self.acceleration * dt)
-        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad((self.velocity.x/(self.maxVel*dt))*30), self.acceleration*dt)
+        self.velocity = self.velocity:moveToward(self.dir * self.maxVel, self.acceleration * 7 *dt)
+        print(self.velocity)
+        self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad((self.velocity.x/(self.maxVel))*20), self.acceleration*dt)
     else
-        self.velocity = Utils.lerp(self.velocity, Vector(0, 0), dt*2)
+        self.velocity = self.velocity:moveToward(Vector(0, 0), dt*2)
         self.rotation = Utils.lerpAngle(self.rotation, 0, dt)
     end
 
@@ -46,7 +46,14 @@ function SockAndBuskin:update(dt)
         self:destroy(Objects)
     end
 
-    self:applyVelocity()
+    self.x = self.x + self.velocity.x * dt
+    self.y = self.y + self.velocity.y * dt
+end
+
+function SockAndBuskin:draw()
+    love.graphics.setColor(0, 0, 0, 0.6)
+    love.graphics.ellipse("fill", self.x, self.y, 5, 2)
+    Entity.draw(self)
 end
 
 function SockAndBuskin:switch(maskNum)

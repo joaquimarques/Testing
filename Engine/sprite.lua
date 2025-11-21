@@ -14,6 +14,7 @@ function Sprite:new(x, y, spritePath)
     self.scaleX, Sprite.scaleY = 1, 1
     self.rotation = 0
     self.modulate = {r = 1, g = 1, b = 1, a = 1}
+    self.offset = Vector(0, 0)
     self.z = 0
     self.animation = {
         spriteSheet = nil,
@@ -75,9 +76,9 @@ function Sprite.draw(self)
     if self.animation.isAnim then
         local frameNum = math.floor(self.animation.currentTime / self.animation.animations[self.animation.currentAnim].duration * #self.animation.animations[self.animation.currentAnim].frames) + 1
         frameNum = Utils.clamp(frameNum, 0, #self.animation.animations[self.animation.currentAnim].frames)
-        love.graphics.draw(self.animation.spriteSheet, self.animation.quads[self.animation.animations[self.animation.currentAnim].frames[frameNum]], self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
+        love.graphics.draw(self.animation.spriteSheet, self.animation.quads[self.animation.animations[self.animation.currentAnim].frames[frameNum]], self.x+self.offset.x, self.y+self.offset.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
     elseif not self.animation.isAnim and self.sprite ~= nil then
-        love.graphics.draw(self.sprite, self.x, self.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
+        love.graphics.draw(self.sprite, self.x+self.offset.x, self.y+self.offset.y, self.rotation, self.scaleX, self.scaleY, self.pivotX, self.pivotY)
     end
     love.graphics.setColor(1,1,1,1)
 end
@@ -92,6 +93,10 @@ end
 
 function Sprite:setPivot(x, y)
     self.pivotX, self.pivotY = x, y
+end
+
+function Sprite:setOffset(x, y)
+    self.offset = Vector(x, y)
 end
 
 function Sprite:setupAnimation(spriteSheet, columns, rows)

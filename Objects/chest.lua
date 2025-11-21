@@ -16,13 +16,28 @@ function Chest:new(x, y, inside, score)
 
     self.objectInside = inside or nil
     self.score = score or 100
+    self.opened = false
+end
+
+function Chest:update(dt)
+    Entity.update(self, dt)
+    if Input.justPressed('INTERACT') and self.opened == false then
+        if CheckRectangleCollision(self.x-12, self.y-12, 24, 18, PlayerRef.x-1, PlayerRef.y-1, 2, 2) then
+            self.opened = true
+            self:open()
+        end
+    end
+end
+
+function Chest:draw()
+    Entity.draw(self)
 end
 
 function Chest:open()
     if self.objectInside then
-        local obj = self.objectInside(self.x, self.y+16)
-        AddObject(Objects, obj)
         self.animation:play("OPEN")
+        local obj = self.objectInside(self.x, self.y+8)
+        AddObject(Objects, obj)
     end
     Score = Score + self.score
 end

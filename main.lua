@@ -14,12 +14,14 @@ for i=0, 4 do
 end
 AddObject(Objects, player)
 AddObject(Objects, sAb)
-local s = Spawner(8, 32, SockAndBuskin, true, 6.5)
+local s = Spawner(8, 32, SockAndBuskin, false, 6.5, Vector(0, 10))
 AddObject(Objects, s)
-local chest = Chest(90, 20, Points, 0)
+local chest = Chest(90, 20, SockAndBuskin, 250)
 AddObject(Objects, chest)
 
--- CODE FROM THE BALATRO SOURCE CODE. I DON'T UNDERSTANT IT A LOT, BUT IT HELPED ME FIX MY FPS PROBLEM AND STUFF
+
+love.graphics.setBackgroundColor(1, 0, 1)
+-- CODE FROM THE BALATRO SOURCE CODE. I DON'T UNDERSTAND IT A LOT, BUT IT HELPED ME FIX MY FPS PROBLEM AND STUFF
 --IT DOES SOME RECALCULATIONS TO CAP THE FPS AND IT HAS SOMETHING CALLED "delta_smooth" WHICH I DON'T REALLY GET
 function love.run()
 	if love.load then love.load(love.arg.parseGameArguments(arg), arg) end
@@ -95,12 +97,10 @@ function love.update(dt)
 end
 
 function love.draw()
+    love.graphics.clear(0, 1, 1)
     Push:start()
         camera:start()
             -- everything that's not camera fixed must be drawn in here
-            love.graphics.setColor(0, 1, 0.5, 1)
-            love.graphics.ellipse("fill", 96, -96, 8, 12)
-            love.graphics.setColor(1, 1, 1, 1)
             
             UpdateObjectsZ()
             for i=1, #Objects do

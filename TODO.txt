@@ -9,9 +9,11 @@ X (not tested yet) code line-of-sight functionality
 X entity id system wtf duuuuuuuuuude
 
 X (I GUESS?????) try to fix or work around the delta time thing
+(^ TIP: ALWAYS MULTIPLY THE VELOCITY BY DELTA
+self.x = self.x + self.velocity.x, self.y = self.y + self.velocity.y)
 
-code player line of sight interaction with collectables
+X code player interaction with collectables
 
-code someway to differenciate pickup entities from normal entities
+X code someway to differenciate pickup entities from normal entities
 
 find what way is best for levels

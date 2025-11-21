@@ -1,7 +1,7 @@
 ---@class Points: Entity
 Points = Entity:extend()
 
-function Points:new(x, y)
+function Points:new(x, y, amount)
     Entity.new(self, x, y)
     self:setPivot(8, 8)
     self:setHitbox(-4, -4, 8, 8)
@@ -14,7 +14,7 @@ function Points:new(x, y)
     self:addAnimation("MINUS", {4, 5, 6, 5}, 4, true)
 
     local a = {[1] = 100, [2] = -100}
-    self.points = a[math.random(1, 2)]
+    self.points = amount or a[math.random(1, 2)]
     if self.points > 0 then
         self.animation:play("PLUS")
     elseif self.points < 0 then

@@ -1,7 +1,7 @@
 ---@class Spawner: Entity
 Spawner = Entity:extend()
 
-function Spawner:new(x, y, spawnable, automatic, delay)
+function Spawner:new(x, y, spawnable, automatic, delay, offset)
     Entity.new(self, x, y)
     self:setSprite("Assets/spawner_base.png")
     self:setPivot(8, 16)
@@ -12,12 +12,14 @@ function Spawner:new(x, y, spawnable, automatic, delay)
     self.automatic = automatic or false
     self.spawnDelay = delay or 1
     self.spawnTimer = self.spawnDelay
+    self.spawnOffset = offset or Vector(0, 0)
     self.ballPos = Vector(0, 0)
     self.timer = 0
     self.paused = false
+    self.hp = 8
+
     self.spawnSound = love.audio.newSource('Assets/spawn_sfx.wav', 'static')
     self.spawnSound:setVolume(0.25)
-    self.hp = 8
 end
 
 function Spawner:update(dt)
@@ -32,7 +34,7 @@ function Spawner:update(dt)
         end
         if self.spawnTimer <= 0 then
             self.spawnTimer = self.spawnDelay
-            self:spawn(self.x, self.y)
+            self:spawn(self.x+self.spawnOffset.x, self.y+self.spawnOffset.y)
         end
     end
 
