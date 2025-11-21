@@ -27,10 +27,9 @@ function SockAndBuskin:update(dt)
     Entity.update(self, dt)
 
     if self.playerReference and self.chaseMode then
-        self.dir = Vector(self.playerReference.x, self.playerReference.y) - Vector(self.x, self.y)
+        self.dir = Vector(self.playerReference.x + math.random(-10, 10), self.playerReference.y + math.random(-10, 10)) - Vector(self.x, self.y)
         self.dir = self.dir:normalized()
         self.velocity = self.velocity:moveToward(self.dir * self.maxVel, self.acceleration * 7 *dt)
-        print(self.velocity)
         self.rotation = Utils.lerpAngle(self.rotation, Utils.degToRad((self.velocity.x/(self.maxVel))*20), self.acceleration*dt)
     else
         self.velocity = self.velocity:moveToward(Vector(0, 0), dt*2)
@@ -51,7 +50,7 @@ function SockAndBuskin:update(dt)
 end
 
 function SockAndBuskin:draw()
-    love.graphics.setColor(0, 0, 0, 0.6)
+    love.graphics.setColor(0, 0, 0, 0.55)
     love.graphics.ellipse("fill", self.x, self.y, 5, 2)
     Entity.draw(self)
 end

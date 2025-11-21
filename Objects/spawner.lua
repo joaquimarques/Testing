@@ -49,6 +49,8 @@ function Spawner:update(dt)
 end
 
 function Spawner:draw()
+    love.graphics.setColor(0, 0, 0, 0.55)
+    love.graphics.ellipse("fill", self.x, self.y, 7, 3)
     Entity.draw(self)
     love.graphics.draw(love.graphics.newImage("Assets/spawner_ball.png"), self.x+self.ballPos.x, self.y+self.ballPos.y)
 end

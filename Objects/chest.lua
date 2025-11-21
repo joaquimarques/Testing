@@ -30,6 +30,8 @@ function Chest:update(dt)
 end
 
 function Chest:draw()
+    love.graphics.setColor(0, 0, 0, 0.55)
+    love.graphics.ellipse("fill", self.x, self.y, 7, 2)
     Entity.draw(self)
 end
 

@@ -14,6 +14,8 @@ function StartUpGame()
     math.randomseed(os.clock())
     math.randomseed(os.clock())
 
+    WindowFocused = true
+
     -- Globals
     PlayerRef = nil
     Score = 0

@@ -3,16 +3,12 @@ Bullet = Entity:extend()
 
 function Bullet:new(x, y)
   Entity.new(self, x, y)
-  self:setSprite("Assets/normal_bullet.png")
+  self:setSprite("Assets/cross.png")
   self:setHitbox(-4, -4, 8, 8)
   self:setPivot(8, 8)
   self:setScale(1, 1)
   self.collisionLayer = "projectile"
   self.collisionMask = {"enemy"}
-
-  self:setupAnimation(love.graphics.newImage("Assets/cross.png"), 3, 1)
-  self:addAnimation("CROSS", {1, 2, 3, 2}, 6, true)
-  self.animation:play("CROSS")
 
   self.speed = 200
   self.velocity.y = -self.speed
@@ -32,6 +28,8 @@ function Bullet:onCollision(other)
 end
 
 function Bullet:draw()
+  love.graphics.setColor(0, 0, 0, 0.55)
+  love.graphics.ellipse("fill", self.x, self.y+5, 3, 2)
   Entity.draw(self)
   -- not "Sprite:draw()". we need to pass the bullet's self
   --self:drawSelf()
