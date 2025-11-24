@@ -19,11 +19,11 @@ function Bullet:update(dt)
   self:applyVelocity(dt)
 
   if self.y < -192 then
-    self:destroy(Objects)
+    self:destroy(CurrentStage.objects)
   end
 end
 function Bullet:onCollision(other)
-  self:destroy(Objects)
+  self:destroy(CurrentStage.objects)
   other.hp = other.hp - 1
 end
 

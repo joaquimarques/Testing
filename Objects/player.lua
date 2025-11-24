@@ -60,7 +60,7 @@ function Player:update(dt)
 
     if Input.justPressed("SHOOT") and self.canShoot then
         self.canShoot = false
-        AddObject(Objects, Bullet(self.x, self.y-8))
+        AddObject(CurrentStage.objects, Bullet(self.x, self.y-10))
     end
     if not self.canShoot then
         self.shootDelay = self.shootDelay - dt
@@ -75,7 +75,7 @@ end
 function Player:damage(amount)
     self.hp = self.hp - amount
     if self.hp <= 0 then
-        self:destroy(Objects)
+        self:destroy(CurrentStage.objects)
     end
 end
 

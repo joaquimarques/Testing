@@ -19,7 +19,6 @@ AddObject(Objects, s)
 local chest = Chest(90, 20, SockAndBuskin, 250)
 AddObject(Objects, chest)
 
-love.graphics.setBackgroundColor(1, 0, 1)
 -- CODE FROM THE BALATRO SOURCE CODE. I DON'T UNDERSTAND IT A LOT, BUT IT HELPED ME FIX MY FPS PROBLEM AND STUFF
 --IT DOES SOME RECALCULATIONS TO CAP THE FPS AND IT HAS SOMETHING CALLED "delta_smooth" WHICH I DON'T REALLY GET
 function love.run()
@@ -68,52 +67,20 @@ function love.run()
 end
 
 function love.load()
-    -- Wall test
-    local w = Utils.createCollider(32, 80, 5, 112)
-    w.draw = function ()
-        love.graphics.rectangle("fill", w.x, w.y, 5, 112)
-        Entity.draw(w)
-    end
-    AddObject(Objects, w)
+    
 end
-
 function love.update(dt)
-    --camera:follow(player.x, player.y, true, dt, 10)
-    camera.y = camera.y - 14 * dt
-    camera:clamp(0, -192, 192, 384)
-
-    for i=1, #Objects do
-        if Objects[i] then -- The obj destroy problem fixed with a simple "if".
-        -- Checks it isn't a nil value
-            Objects[i]:update(dt)
-        end
-    end
+    CurrentStage:update(dt)
 
     if Input.justPressed("INTERACT") then
         ShowCollisions()
     end
-    
+
     Input.resetKeyStates()
 end
-
 function love.draw()
     Push:start()
-        love.graphics.clear(25/255, 60/255, 62/255)
-        camera:start()
-            -- everything that's not camera fixed must be drawn in here
-            UpdateObjectsZ()
-            for i=1, #Objects do
-                if Objects[i] then
-                    Objects[i]:draw()
-                end
-            end
-        camera:finish()
-        
-        -- UI and other camera fixed things must be drawn outside
-        love.graphics.setColor(1, 1, 1, 1)
-        love.graphics.setFont(love.graphics.newFont("Assets/Igiari.ttf", 16))
-        love.graphics.print("FPS: "..love.timer.getFPS(), 2, 2)
-        love.graphics.printf(tostring(Score), 96, 172, 300, "center", 0, 1, 1, 150)
+        CurrentStage:draw()
 
         if not WindowFocused then
             love.graphics.setColor(0, 0, 0, 0.75)
@@ -121,7 +88,6 @@ function love.draw()
             love.graphics.setColor(1, 1, 1, 1)
             love.graphics.printf('CLICK TO FOCUS', 96, 90, 192, "center", 0, 1, 1, 96)
         end
-
     Push:finish()
 end
 

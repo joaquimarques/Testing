@@ -40,11 +40,11 @@ function Spawner:update(dt)
 
     IsOverlappingClass(self, Bullet, function(en)
         self.hp = self.hp - 1
-        en:destroy(Objects)
+        en:destroy(CurrentStage.objects)
         end)
 
     if self.hp <= 0 then
-        self:destroy(Objects)
+        self:destroy(CurrentStage.objects)
     end
 end
 
@@ -59,7 +59,7 @@ function Spawner:spawn(x, y, ...)
     self.spawnSound:stop()
     self.spawnSound:play()
     local s = self.spawnable(x, y, ...)
-    AddObject(Objects, s)
+    AddObject(CurrentStage.objects, s)
     return s
 end
 

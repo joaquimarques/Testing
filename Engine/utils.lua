@@ -59,29 +59,10 @@ end
 function ShowCollisions()
     DebugCollisions = not DebugCollisions
 end
---function CheckAllCollisions()
---    for i, entity1 in ipairs(Objects) do
---        for j=i+1, #Objects do
---            local entity2 = Objects[j]
---            if entity2 then
---                if entity1:is(Entity) and entity2:is(Entity) then
---                    if CheckCollision(entity1, entity2) then
---                        if IsInTable(entity2.collisionLayer, entity1.collisionMask) and entity1.hitboxActive then
---                            entity1:onCollision(entity2)
---                        end
---                        if IsInTable(entity1.collisionLayer, entity2.collisionMask) and entity2.hitboxActive then
---                            entity2:onCollision(entity1)
---                        end
---                    end
---                end
---            end
---        end
---    end
---end
 
 function IsColliding(entity, class)
     local r = false
-    for i, en in ipairs(Objects) do
+    for i, en in ipairs(CurrentStage.objects) do
         if entity and i ~= entity.index and en:is(class) and CheckCollision(entity, en) then
             r = true
         end
@@ -90,7 +71,7 @@ function IsColliding(entity, class)
 end
 function IsCollidingAheadX(entity, class)
     local r = false
-    for i, en in ipairs(Objects) do
+    for i, en in ipairs(CurrentStage.objects) do
         local x1, y1 = entity.x+entity.hitboxX+entity.velocity.x, entity.y+entity.hitboxY
         local w1, h1 = entity.hitboxW, entity.hitboxH
         local x2, y2 = en.x+en.hitboxX, en.y+en.hitboxY
@@ -105,7 +86,7 @@ function IsCollidingAheadX(entity, class)
 end
 function IsCollidingAheadY(entity, class)
     local r = false
-    for i, en in ipairs(Objects) do
+    for i, en in ipairs(CurrentStage.objects) do
         local x1, y1 = entity.x+entity.hitboxX, entity.y+entity.hitboxY+entity.velocity.y
         local w1, h1 = entity.hitboxW, entity.hitboxH
         local x2, y2 = en.x+en.hitboxX, en.y+en.hitboxY
@@ -120,7 +101,7 @@ function IsCollidingAheadY(entity, class)
 end
 function IsOverlappingValue(x, y, w, h, class)
     local r = false
-    for i, en in ipairs(Objects) do
+    for i, en in ipairs(CurrentStage.objects) do
         if en and en:is(Player)==false and en:is(class) and en.collisionOn and CheckRectangleCollision(x, y, w, h, en.x+en.hitboxX, en.y+en.hitboxY, en.hitboxW, en.hitboxH) then
             r = true
         end
@@ -129,7 +110,7 @@ function IsOverlappingValue(x, y, w, h, class)
 end
 function IsOverlapping(entity, class)
     local r = false
-    for i, en in ipairs(Objects) do
+    for i, en in ipairs(CurrentStage.objects) do
         if entity and i ~= entity.index and en:is(class) and CheckCollision(entity, en) then
             r = true
         end
@@ -137,7 +118,7 @@ function IsOverlapping(entity, class)
     return r
 end
 function IsOverlappingClass(entity, class, func)
-    for i, en in ipairs(Objects) do
+    for i, en in ipairs(CurrentStage.objects) do
         if entity and i ~= entity.index and en:is(class) and CheckCollision(entity, en) then
             func(en)
         end

@@ -26,7 +26,7 @@ function Points:update(dt)
     Entity.update(self, dt)
     IsOverlappingClass(self, Player, function ()
         Score = Score + self.points
-        self:destroy(Objects)
+        self:destroy(CurrentStage.objects)
     end)
 end
 

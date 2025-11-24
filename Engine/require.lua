@@ -15,4 +15,6 @@ function RequireAll()
     require("Objects.points")
     require("Objects.spawner")
     require("Objects.chest")
+
+    require("Objects.stages.grassField")
 end

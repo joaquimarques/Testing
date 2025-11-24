@@ -36,7 +36,7 @@ end
 function Entity:update(dt)
     Sprite.update(self, dt)
     if self.ySort then
-        self.z = -math.floor(self.y)
+        self.z = -self.y
     end
 end
 

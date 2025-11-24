@@ -10,7 +10,8 @@ local keyBinds = {
     ["UP"] = {"w", "up"},
 
     ["SHOOT"] = {"j", "x"},
-    ["INTERACT"] = {"k", "z"}
+    ["INTERACT"] = {"k", "z"},
+    ["TEST"] = {"p"}
 }
 
 local function actionToKeys(actionName)

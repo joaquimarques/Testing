@@ -16,4 +16,8 @@ X code player interaction with collectables
 
 X code someway to differenciate pickup entities from normal entities
 
-find what way is best for levels
+find what way is best for levels (level editor and 'stage' system)
+ -> X stage system
+ -> level editor (creation and parsing)
+
+hit shader effect or something similiar

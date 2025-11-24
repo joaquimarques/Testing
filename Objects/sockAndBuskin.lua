@@ -37,12 +37,12 @@ function SockAndBuskin:update(dt)
     end
 
     IsOverlappingClass(self, Bullet, function (en)
-        en:destroy(Objects)
+        en:destroy(CurrentStage.objects)
         self.hp = self.hp - 1
     end)
 
     if self.hp <= 0 then
-        self:destroy(Objects)
+        self:destroy(CurrentStage.objects)
     end
 
     self.x = self.x + self.velocity.x * dt
