@@ -4,6 +4,7 @@ function Stage:new()
     Object.new(self)
     self.objects = {}
     self.paused = false
+    self:load()
 end
 
 function Stage:load()

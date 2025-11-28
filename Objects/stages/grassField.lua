@@ -1,14 +1,15 @@
 GrassField = Stage:extend()
-local player = Player(96, 96)
-local camera = Camera(0, 0, 1)
+local player
+local camera
 
 function GrassField:new()
     Stage.new(self)
 end
 
 function GrassField:load()
-    Stage.load(self)
     print("GRASS FIELD MAP LOADED!!!")
+    player = Player(96, 96)
+    camera = Camera(0, 0, 1)
     AddObject(self.objects, player)
 
     -- Wall test
@@ -32,6 +33,9 @@ function GrassField:update(dt)
 
     if Input.justPressed("TEST") then
         ChangeStage(Stages.GRASSFIELD)
+        for k, v in pairs(self.objects) do
+            print(k, v)
+        end
     end
 end
 function GrassField:draw()

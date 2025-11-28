@@ -29,7 +29,6 @@ end
 
 function ChangeStage(to)
     CurrentStage = to()
-    CurrentStage:load()
 end
 
 function ResetStage()
