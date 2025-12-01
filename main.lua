@@ -4,24 +4,9 @@ love.graphics.setDefaultFilter("nearest", "nearest")
 require("Engine.game")
 StartUpGame()
 
-local player = Player(96, 96)
-PlayerRef = player
-local sAb = SockAndBuskin(96, 0)
-local camera = Camera(0, 0, 1)
-for i=0, 4 do
-    local p = Points(8 + 16*i, 8)
-    AddObject(Objects, p)
-end
-AddObject(Objects, player)
-AddObject(Objects, sAb)
-local s = Spawner(8, 32, SockAndBuskin, false, 6.5, Vector(0, 10))
-AddObject(Objects, s)
-local chest = Chest(90, 20, SockAndBuskin, 250)
-AddObject(Objects, chest)
-
--- CODE FROM THE BALATRO SOURCE CODE. I DON'T UNDERSTAND IT A LOT, BUT IT HELPED ME FIX MY FPS PROBLEM AND STUFF
---IT DOES SOME RECALCULATIONS TO CAP THE FPS AND IT HAS SOMETHING CALLED "delta_smooth" WHICH I DON'T REALLY GET
 function love.run()
+	-- CODE FROM THE BALATRO SOURCE CODE. I DON'T UNDERSTAND IT A LOT, BUT IT HELPED ME FIX MY FPS PROBLEM AND STUFF
+	--IT DOES SOME RECALCULATIONS TO CAP THE FPS AND IT HAS SOMETHING CALLED "delta_smooth" WHICH I DON'T REALLY GET
 	if love.load then love.load(love.arg.parseGameArguments(arg), arg) end
 
 	-- We don't want the first frame's dt to include time taken by love.load.
@@ -67,7 +52,7 @@ function love.run()
 end
 
 function love.load()
-    
+	ChangeStage(Stages.GRASSFIELD)
 end
 function love.update(dt)
     CurrentStage:update(dt)

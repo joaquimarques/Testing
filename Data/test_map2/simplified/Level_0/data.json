@@ -1,0 +1,66 @@
+{
+	"identifier": "Level_0",
+	"uniqueIdentifer": "e164b031-ac70-11f0-864d-39f8f467c495",
+	"x": 0,
+	"y": 0,
+	"width": 192,
+	"height": 192,
+	"bgColor": "#696A79",
+	"neighbourLevels": [],
+	"customFields" : {},
+	"layers": [
+		"Background.png",
+		"Foreground.png"
+	],
+	"entities": {
+		"Spawner": [
+			{
+				"id": "Spawner",
+				"iid": "809ae8f0-ac70-11f0-89c3-797ef0104bd3",
+				"layer": "Entities",
+				"x": 170,
+				"y": 12,
+				"width": 16,
+				"height": 16,
+				"color": 14120515,
+				"customFields": {
+					"Spawnables": "SockAndBuskin",
+					"SpawnOffsetX": 0,
+					"SpawnOffsetY": 0,
+					"Automatic": true,
+					"Delay": 5.5
+				}
+			}
+		],
+		"Chest": [
+			{
+				"id": "Chest",
+				"iid": "90f17480-ac70-11f0-83d2-eddea09ce0b9",
+				"layer": "Entities",
+				"x": 26,
+				"y": 56,
+				"width": 16,
+				"height": 16,
+				"color": 12470831,
+				"customFields": {
+					"Points": 200,
+					"Spawnables": null
+				}
+			},
+			{
+				"id": "Chest",
+				"iid": "94909440-ac70-11f0-83d2-3d8ba316ecbd",
+				"layer": "Entities",
+				"x": 54,
+				"y": 56,
+				"width": 16,
+				"height": 16,
+				"color": 12470831,
+				"customFields": {
+					"Points": 0,
+					"Spawnables": "SockAndBuskin"
+				}
+			}
+		]
+	}
+}

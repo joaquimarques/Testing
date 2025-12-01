@@ -36,8 +36,8 @@ function Chest:draw()
 end
 
 function Chest:open()
+    self.animation:play("OPEN")
     if self.objectInside then
-        self.animation:play("OPEN")
         local obj = self.objectInside(self.x, self.y+8)
         AddObject(CurrentStage.objects, obj)
     end

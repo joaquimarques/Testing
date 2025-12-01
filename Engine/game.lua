@@ -1,7 +1,9 @@
+---@diagnostic disable: assign-type-mismatch
 require("Engine.require")
-function StartUpGame()
-    Push = require("Lib.push")
+Push = require("Lib.push")
+Json = require("Lib.json")
 
+function StartUpGame()
     VIRTUAL_WITDH, VIRTUAL_HEIGHT = 192, 192
     WINDOW_WIDTH, WINDOW_HEIGHT = 768, 768
     Push:setupScreen(VIRTUAL_WITDH, VIRTUAL_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, {vsync=true, resizable=true})
@@ -15,12 +17,18 @@ function StartUpGame()
     math.randomseed(os.clock())
 
     WindowFocused = true
+    StringToObject = {
+        ["SockAndBuskin"] = SockAndBuskin,
+        ["Points"] = Points,
+        ["Player"] = Player,
+        ["Chest"] = Chest,
+        ["Spawner"] = Spawner
+    }
     Stages = {
         GRASSFIELD = GrassField,
         THEATER = nil
     }
     CurrentStage = nil
-    ChangeStage(Stages.GRASSFIELD)
 
     -- Globals
     PlayerRef = nil

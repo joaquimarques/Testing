@@ -17,6 +17,8 @@ function Player:new(x, y)
     self.shootDelay = 0.01
     self.animTime = 0
     self.preVelocity = Vector(0, 0)
+
+    PlayerRef = self
 end
 
 function Player:update(dt)
