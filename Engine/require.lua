@@ -18,6 +18,9 @@ function RequireAll()
     require("Objects.points")
     require("Objects.spawner")
     require("Objects.chest")
+    
+    require("Objects.city.trafficLight")
+    require("Objects.city.pedestrian")
 
     -- Stages
     require("Objects.stages.grassField")

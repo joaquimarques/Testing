@@ -18,6 +18,11 @@ X code someway to differenciate pickup entities from normal entities
 
 find what way is best for levels (level editor and 'stage' system)
  -> X stage system
- -> level editor (creation and parsing)
+ -> KINDA level editor (creation and parsing)
+
+X do traffic lights for city map cuz i'm doing the city map 1st cuz i suck ;D
+ -> X add the little hover thing under the traffic light and shadows
+
+X add the pedestrians and make them move out of the crosswalk
 
 hit shader effect or something similiar
