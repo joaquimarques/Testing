@@ -17,6 +17,15 @@ function Player:new(x, y)
     self.shootDelay = 0.01
     self.animTime = 0
     self.preVelocity = Vector(0, 0)
+    self.canWalk = true
+
+    -- Car runover
+    self.squashed = false
+    self.squashTimer = 0
+    self.splat = love.audio.newSource("Assets/City/splat.ogg", "static")
+    self.splat:setVolume(0.48)
+    self.reverseSplatSfx = love.audio.newSource("Assets/City/splat_reverse.ogg", "static")
+    self.reverseSplatSfx:setVolume(0.48)
 
     PlayerRef = self
 end
@@ -24,6 +33,7 @@ end
 function Player:update(dt)
     Entity.update(self, dt)
 
+    
     local v = Input.getVector("LEFT", "RIGHT", "UP", "DOWN", true)
     if v ~= Vector(0, 0) then
         self.preVelocity = Utils.lerp(self.preVelocity, v*self.maxSpeed, self.acceleration*dt)
@@ -45,19 +55,31 @@ function Player:update(dt)
         end
         self.velocity.y = 0
     end
-    self.x = self.x + self.velocity.x
-    self.y = self.y + self.velocity.y
-    --self:applyVelocity(dt)
-
-    if self.velocity.x < 0.1 and self.velocity.x > -0.1 and self.velocity.y < 0.1 and self.velocity.y > -0.1 then
-        self.scaleX = Utils.lerp(self.scaleX, 1, dt*10)
-        self.scaleY = Utils.lerp(self.scaleY, 1, dt*10)
-    else
-        self.animTime = self.animTime + dt
-        self.scaleY = 1 + math.sin(self.animTime*10) * 0.22
-        self.scaleX = 1 - math.sin(self.animTime*10) * 0.22
+    if self.canWalk then
+        self.x = self.x + self.velocity.x
+        self.y = self.y + self.velocity.y
     end
-    self.rotation = Utils.degToRad((self.preVelocity.x / (self.maxSpeed)) * 10)
+    --self:applyVelocity(dt)
+    if self.canWalk then
+        if self.velocity.x < 0.1 and self.velocity.x > -0.1 and self.velocity.y < 0.1 and self.velocity.y > -0.1 then
+            self.scaleX = Utils.lerp(self.scaleX, 1, dt*10)
+            self.scaleY = Utils.lerp(self.scaleY, 1, dt*10)
+        else
+            self.animTime = self.animTime + dt
+            self.scaleY = 1 + math.sin(self.animTime*10) * 0.22
+            self.scaleX = 1 - math.sin(self.animTime*10) * 0.22
+        end
+        self.rotation = Utils.degToRad((self.preVelocity.x / (self.maxSpeed)) * 10)
+    end
+
+    if self.squashed then
+        self.squashTimer = self.squashTimer + dt
+        if self.squashTimer >= 3 then
+            self.squashed = false
+            self.canWalk = true
+            self.reverseSplatSfx:play()
+        end
+    end
 
 
     if Input.justPressed("SHOOT") and self.canShoot then
@@ -86,4 +108,12 @@ function Player:draw()
     love.graphics.ellipse("fill", self.x, self.y, 7, 2)
     Entity.draw(self)
     --love.graphics.print(tostring(self.appliedVelocity), self.x-64, self.y)
+end
+
+function Player:squash()
+    self.splat:play()
+    self.squashed = true
+    self.squashTimer = 0
+    self.canWalk = false
+    self:setScale(2, 0.2)
 end

@@ -1,6 +1,6 @@
 
 Objects = {}
-local maxEntities = 1000 --3000
+local maxEntities = 3000 --3000
 local possibleIDs = {}
 for i=1, maxEntities do
     table.insert(possibleIDs, i)
@@ -111,4 +111,13 @@ end
 function UpdateObjectsZ(tbl)
     --ZInsertionSort()
     MergeSort(tbl, 1, #tbl)
+end
+function UpdateObjectsZ2(tbl)
+    table.sort(tbl, function (a, b)
+        if a.z ~= b.z then
+            return a.z > b.z
+        else
+            return a.ID > b.ID
+        end
+    end)
 end

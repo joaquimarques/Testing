@@ -1,9 +1,9 @@
 GrassField = Stage:extend()
+
 local player
 local camera
 local trafficLight
 local stupidPeopleOnTheCrosswalk = {}
-local stupidPeopleOnTheCrosswalk2 = {}
 local sec
 
 function GrassField:new()
@@ -24,13 +24,9 @@ function GrassField:load()
     AddObject(self.objects, player)
     AddObject(self.objects, trafficLight)
 
-    for i=1, 2 do
-        local p = Pedestrian(math.random(20, 172), math.random(0, 30), 1)
-        table.insert(stupidPeopleOnTheCrosswalk, p)
-        AddObject(self.objects, p)
-    end
-    for i=1, 2 do
-        local p = Pedestrian(math.random(20, 172), math.random(0, 30), -1)
+    for i=1, 11 do
+        local p = Pedestrian(i*16, math.random(-10, 0), Utils.chooseRandom({-1, 1}))
+        p.extraParent = stupidPeopleOnTheCrosswalk
         table.insert(stupidPeopleOnTheCrosswalk, p)
         AddObject(self.objects, p)
     end
@@ -45,11 +41,11 @@ function GrassField:load()
     AddObject(self.objects, w)
 
     sec = StageSector("Data/test_map2/simplified/Level_0/", self, 0, 0)
-    sec:addEntities(self.objects)
+    --sec:addEntities(self.objects)
 end
 function GrassField:update(dt)
     --camera:follow(player.x, player.y, true, dt, 15)
-    camera.y = camera.y - 8 * dt
+    camera.y = camera.y - 7 * dt
     camera:clamp(0, -288, 192, 192)
 
     for i=1, #self.objects do
@@ -60,17 +56,19 @@ function GrassField:update(dt)
 
     if Input.justPressed("TEST") then
         --ChangeStage(Stages.GRASSFIELD)
-        for k, v in pairs(self.objects) do
-            print(k, v)
-        end
+        --for k, v in pairs(self.objects) do
+        --    print(k, v)
+        --end
+        AddObject(self.objects, Car(Utils.chooseRandom({true, false})))
+        print(Utils.isOutOfBounds(player, camera))
     end
 end
 function GrassField:draw()
     love.graphics.clear(25/255, 60/255, 62/255)
 
     camera:start()
-        UpdateObjectsZ(self.objects)
-        sec:draw()
+        UpdateObjectsZ2(self.objects)
+        --sec:draw()
         for i=1, #self.objects do
             if self.objects[i] then
                 self.objects[i]:draw()

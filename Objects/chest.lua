@@ -9,7 +9,7 @@ function Chest:new(x, y, inside, score)
     self:setPivot(8, 14)
     self.collisionOn = true
 
-    self:setupAnimation(love.graphics.newImage("Assets/chest_sheet.png"), 4, 1)
+    self:setupAnimation("Assets/chest_sheet.png", 4, 1)
     self:addAnimation("CHEST", {1}, 10, false)
     self:addAnimation("OPEN", {1, 2, 3, 4}, 10, false)
     self.animation:play("CHEST")

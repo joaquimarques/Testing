@@ -11,8 +11,10 @@ function Entity:new(x, y)
     self.collisionMask = {} -- What you are gonna collide with. {"wall", "ground", "enemy"}
     self.velocity = Vector(0, 0)
     self.group = ""
+    self.overlappingOn = true -- Overlapping
     self.collisionOn = false -- Static collision
     self.ySort = true
+    self.cousins = {}
 
     self.appliedVelocity = Vector(0, 0)
 end

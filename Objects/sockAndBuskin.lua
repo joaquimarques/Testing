@@ -17,7 +17,7 @@ function SockAndBuskin:new(x, y)
     self.hp = 7
     self.chaseMode = true
 
-    self:setupAnimation(love.graphics.newImage("Assets/sock_and_buskin.png"), 2, 1)
+    self:setupAnimation("Assets/sock_and_buskin.png", 2, 1)
     self:addAnimation("SOCK", {1}, 1, false)
     self:addAnimation("BUSKIN", {2}, 1, false)
     self.sprs = {["0"]="BUSKIN", ["1"]="SOCK"}

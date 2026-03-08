@@ -49,6 +49,10 @@ function Sprite:setSprite(spritePath)
     self.sprite = love.graphics.newImage(spritePath)
     self.width, self.height = self.sprite:getDimensions()
 end
+function Sprite:setSpriteFromQuad(spritePath, quad)
+    self.sprite = love.graphics.newImage(spritePath)
+    self.width, self.height = self.sprite:getDimensions()
+end
 
 -- Isso não tá funcionando direito
 local function fpsToMs(frames, fps)
@@ -100,11 +104,11 @@ function Sprite:setOffset(x, y)
 end
 
 function Sprite:setupAnimation(spriteSheet, columns, rows)
-    self.animation.spriteSheet = spriteSheet
+    self.animation.spriteSheet = love.graphics.newImage(spriteSheet)
     self.animation.isAnim = true
     self.animation.quads = {}
-    self.animation.imageWidth, self.animation.imageHeight = spriteSheet:getDimensions()
-    self.animation.frameWidth, self.animation.frameHeight = spriteSheet:getWidth()/columns, spriteSheet:getHeight()/rows
+    self.animation.imageWidth, self.animation.imageHeight = self.animation.spriteSheet:getDimensions()
+    self.animation.frameWidth, self.animation.frameHeight = self.animation.spriteSheet:getWidth()/columns, self.animation.spriteSheet:getHeight()/rows
     --print(self.animation.frameWidth.." x "..self.animation.frameHeight)
     for y = 0, self.animation.imageHeight-self.animation.frameHeight, self.animation.frameHeight do
         for x = 0, self.animation.imageWidth-self.animation.frameWidth, self.animation.frameWidth do

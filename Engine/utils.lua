@@ -119,8 +119,23 @@ function IsOverlapping(entity, class)
 end
 function IsOverlappingClass(entity, class, func)
     for i, en in ipairs(CurrentStage.objects) do
-        if entity and i ~= entity.index and en:is(class) and CheckCollision(entity, en) then
-            func(en)
+        if entity and entity.overlappingOn and i ~= entity.index and en:is(class) and en.overlappingOn then
+            if CheckCollision(entity, en) then
+               func(en)
+            end
+        end
+    end
+end
+function IsOverlappingClasses(entity, classes, func) -- EX -> classes={Pedestrian, Player, SockAndBuskin}
+    for i, en in ipairs(CurrentStage.objects) do
+        if entity and entity.overlappingOn and i ~= entity.index then
+            for _, class in pairs(classes) do
+                if en:is(class) and en.overlappingOn then
+                    if CheckCollision(entity, en) then
+                       func(en) 
+                    end
+                end
+            end
         end
     end
 end
@@ -176,8 +191,16 @@ function Utils.moveToward(initial, final, weight)
     return a
 end
 
-function Utils.isOutOfBounds(x, y, camera)
-    return x < camera.x or x > camera.x+camera.width or y < camera.y or y > camera.y+camera.height
+function Utils.spriteQuad(spritesheet, x, y, w, h)
+    return love.graphics.newQuad(x, y, w, h, love.graphics.newImage(spritesheet))
+end
+
+function Utils.chooseRandom(tbl)
+    return tbl[math.random(1, #tbl)]
+end
+
+function Utils.isOutOfBounds(entity, camera)
+    return entity.x+entity.hitboxX+entity.hitboxW < camera.x or entity.x+entity.hitboxX > camera.x+camera.width or entity.y+entity.hitboxY+entity.hitboxH < camera.y or entity.y+entity.hitboxY > camera.y+camera.height
 end
 function Utils.lineIntersection(x1,y1,x2,y2, x3,y3,x4,y4)
     -- https://www.jeffreythompson.org/collision-detection/line-line.php

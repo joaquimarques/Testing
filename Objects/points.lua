@@ -9,7 +9,7 @@ function Points:new(x, y, amount)
     self:setScale(1, 1)
     self.collisionLayer = "item"
     self.collisionMask = {"player"}
-    self:setupAnimation(love.graphics.newImage("Assets/math.png"), 3, 2)
+    self:setupAnimation("Assets/math.png", 3, 2)
     self:addAnimation("PLUS", {1, 2, 3, 2}, 4, true)
     self:addAnimation("MINUS", {4, 5, 6, 5}, 4, true)
 

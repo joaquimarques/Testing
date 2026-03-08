@@ -10,6 +10,7 @@ function RequireAll()
     require("Engine.camera")
     require("Engine.sprite")
     require("Engine.entity")
+    --Signal = require("Engine.signal")
     
     -- Objects
     require("Objects.bullet")
@@ -21,6 +22,7 @@ function RequireAll()
     
     require("Objects.city.trafficLight")
     require("Objects.city.pedestrian")
+    require("Objects.city.car")
 
     -- Stages
     require("Objects.stages.grassField")

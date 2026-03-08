@@ -26,6 +26,7 @@ function StartUpGame()
     }
     Stages = {
         GRASSFIELD = GrassField,
+        CITY = nil,
         THEATER = nil
     }
     CurrentStage = nil

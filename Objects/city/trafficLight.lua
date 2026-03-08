@@ -5,7 +5,7 @@ function TrafficLight:new(x, y, hitsTilGreen, hitsTilYellow)
     Entity.new(self, x, y)
 
     --self:setSprite("Assets/City/traffic_light.png")
-    self:setupAnimation(love.graphics.newImage("Assets/City/traffic_light.png"), 3, 1)
+    self:setupAnimation("Assets/City/traffic_light.png", 3, 1)
     self:addAnimation("RED", {1}, 12, false)
     self:addAnimation("YELLOW", {2}, 12, false)
     self:addAnimation("GREEN", {3}, 12, false)
@@ -19,8 +19,9 @@ function TrafficLight:new(x, y, hitsTilGreen, hitsTilYellow)
     self.tilYellow = hitsTilYellow or math.floor(hitsTilGreen/2)
     self.tilGreen = hitsTilGreen
 
+    self.timer = 0
     self.hoverAnim = Sprite(self.x-8, self.y-16)
-    self.hoverAnim:setupAnimation(love.graphics.newImage("Assets/City/floating_thing_effect.png"), 2, 1)
+    self.hoverAnim:setupAnimation("Assets/City/floating_thing_effect.png", 2, 1)
     self.hoverAnim:addAnimation("HOVERING", {1, 2}, 2, true)
     self.hoverAnim.animation:play("HOVERING")
 end
@@ -29,17 +30,19 @@ function TrafficLight:update(dt)
     Entity.update(self, dt)
     self.hoverAnim:update(dt)
 
+    self.timer = self.timer + dt
+    self.offset.y = -10 + math.cos(self.timer * 2) * 2
+
     IsOverlappingClass(self, Bullet, function (en)
         en:destroy(CurrentStage.objects)
         self.hits = self.hits + 1
+        if self.hits >= self.tilYellow and self.hits < self.tilGreen then
+            self.animation:play("YELLOW")
+        elseif self.hits == self.tilGreen then
+            self.animation:play("GREEN")
+            self:whenGreen()
+        end
     end)
-
-    if self.hits >= self.tilYellow and self.hits < self.tilGreen then
-        self.animation:play("YELLOW")
-    elseif self.hits == self.tilGreen then
-        self.animation:play("GREEN")
-        self:whenGreen()
-    end
 end
 
 function TrafficLight:draw()
