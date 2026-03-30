@@ -3,7 +3,7 @@ SockAndBuskin = Entity:extend()
 
 function SockAndBuskin:new(x, y)
     Entity.new(self, x, y)
-    self:setSprite("Assets/sock_and_buskin.png")
+    self:setSprite(Assets.SOCKANDBUSKIN)
     self:setHitbox(-5, -8, 10, 8)
     self:setScale(1, 1)
     self:setPivot(8, 14)
@@ -17,7 +17,7 @@ function SockAndBuskin:new(x, y)
     self.hp = 7
     self.chaseMode = true
 
-    self:setupAnimation("Assets/sock_and_buskin.png", 2, 1)
+    self:setupAnimation(Assets.SOCKANDBUSKIN, 2, 1)
     self:addAnimation("SOCK", {1}, 1, false)
     self:addAnimation("BUSKIN", {2}, 1, false)
     self.sprs = {["0"]="BUSKIN", ["1"]="SOCK"}

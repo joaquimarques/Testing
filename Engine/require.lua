@@ -2,6 +2,7 @@ function RequireAll()
     -- Engine
     require("Engine.entityManager")
     require("Engine.utils")
+    require("Engine.assets")
     require("Engine.object")
     require("Engine.stage")
     require("Engine.stageSector")

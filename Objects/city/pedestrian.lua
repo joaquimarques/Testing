@@ -4,7 +4,7 @@ Pedestrian = Entity:extend()
 function Pedestrian:new(x, y, direction)
     Entity.new(self, x, y)
 
-    self:setupAnimation("Assets/City/crosswalk_people.png", 2, 1)
+    self:setupAnimation(Assets.CITY_PEDESTRIAN, 2, 1)
     self:addAnimation("IDLE", {1, 2}, 12, true)
     self.animation:play("IDLE")
 

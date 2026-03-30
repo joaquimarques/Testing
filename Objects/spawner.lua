@@ -3,7 +3,7 @@ Spawner = Entity:extend()
 
 function Spawner:new(x, y, spawnable, automatic, delay, offset)
     Entity.new(self, x, y)
-    self:setSprite("Assets/spawner_base.png")
+    self:setSprite(Assets.SPAWNER_BASE)
     self:setPivot(8, 16)
     self:setHitbox(-7, -10, 14, 10)
     self.collisionOn = true
@@ -52,7 +52,7 @@ function Spawner:draw()
     love.graphics.setColor(0, 0, 0, 0.55)
     love.graphics.ellipse("fill", self.x, self.y, 7, 3)
     Entity.draw(self)
-    love.graphics.draw(love.graphics.newImage("Assets/spawner_ball.png"), self.x+self.ballPos.x, self.y+self.ballPos.y)
+    love.graphics.draw(Assets.SPAWNER_BALL, self.x+self.ballPos.x, self.y+self.ballPos.y)
 end
 
 function Spawner:spawn(x, y, ...)

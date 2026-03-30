@@ -3,7 +3,7 @@ Bullet = Entity:extend()
 
 function Bullet:new(x, y)
   Entity.new(self, x, y)
-  self:setSprite("Assets/cross.png")
+  self:setSprite(Assets.CROSS)
   self:setHitbox(-4, -4, 8, 8)
   self:setPivot(8, 8)
   self:setScale(1, 1)

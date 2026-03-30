@@ -4,7 +4,7 @@ Player = Entity:extend()
 function Player:new(x, y)
     Entity.new(self, x, y)
     self:setHitbox(-6, -6, 12, 6)
-    self:setSprite("Assets/player.png")
+    self:setSprite(Assets.PLAYER)
     self:setPivot(8, 32)
     self.collisionLayer = "player"
     self.collisionMask = {"wall"}
@@ -21,9 +21,9 @@ function Player:new(x, y)
 
     -- Car runover
     self.squashed = false
-    self.squashTimer = 0
-    self.splat = love.audio.newSource("Assets/City/splat.ogg", "static")
-    self.splat:setVolume(0.48)
+    self.squashTimer = 0.0
+    self.splatSfx = love.audio.newSource("Assets/City/splat.ogg", "static")
+    self.splatSfx:setVolume(0.48)
     self.reverseSplatSfx = love.audio.newSource("Assets/City/splat_reverse.ogg", "static")
     self.reverseSplatSfx:setVolume(0.48)
 
@@ -111,7 +111,7 @@ function Player:draw()
 end
 
 function Player:squash()
-    self.splat:play()
+    self.splatSfx:play()
     self.squashed = true
     self.squashTimer = 0
     self.canWalk = false

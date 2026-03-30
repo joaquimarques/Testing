@@ -5,11 +5,11 @@ function Points:new(x, y, amount)
     Entity.new(self, x, y)
     self:setPivot(8, 8)
     self:setHitbox(-4, -4, 8, 8)
-    self:setSprite("Assets/math.png")
+    self:setSprite(Assets.POINTS)
     self:setScale(1, 1)
     self.collisionLayer = "item"
     self.collisionMask = {"player"}
-    self:setupAnimation("Assets/math.png", 3, 2)
+    self:setupAnimation(Assets.POINTS, 3, 2)
     self:addAnimation("PLUS", {1, 2, 3, 2}, 4, true)
     self:addAnimation("MINUS", {4, 5, 6, 5}, 4, true)
 

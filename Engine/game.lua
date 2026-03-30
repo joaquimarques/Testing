@@ -6,7 +6,7 @@ Json = require("Lib.json")
 function StartUpGame()
     VIRTUAL_WITDH, VIRTUAL_HEIGHT = 192, 192
     WINDOW_WIDTH, WINDOW_HEIGHT = 768, 768
-    Push:setupScreen(VIRTUAL_WITDH, VIRTUAL_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, {vsync=true, resizable=true})
+    Push:setupScreen(VIRTUAL_WITDH, VIRTUAL_HEIGHT, WINDOW_WIDTH, WINDOW_HEIGHT, {vsync=false, resizable=false})
     FPSCap = 120
 
     RequireAll()

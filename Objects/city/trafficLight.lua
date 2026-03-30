@@ -5,7 +5,7 @@ function TrafficLight:new(x, y, hitsTilGreen, hitsTilYellow)
     Entity.new(self, x, y)
 
     --self:setSprite("Assets/City/traffic_light.png")
-    self:setupAnimation("Assets/City/traffic_light.png", 3, 1)
+    self:setupAnimation(Assets.CITY_LIGHTS, 3, 1)
     self:addAnimation("RED", {1}, 12, false)
     self:addAnimation("YELLOW", {2}, 12, false)
     self:addAnimation("GREEN", {3}, 12, false)
@@ -21,7 +21,7 @@ function TrafficLight:new(x, y, hitsTilGreen, hitsTilYellow)
 
     self.timer = 0
     self.hoverAnim = Sprite(self.x-8, self.y-16)
-    self.hoverAnim:setupAnimation("Assets/City/floating_thing_effect.png", 2, 1)
+    self.hoverAnim:setupAnimation(love.graphics.newImage("Assets/City/floating_thing_effect.png"), 2, 1)
     self.hoverAnim:addAnimation("HOVERING", {1, 2}, 2, true)
     self.hoverAnim.animation:play("HOVERING")
 end

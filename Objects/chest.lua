@@ -3,13 +3,13 @@ Chest = Entity:extend()
 
 function Chest:new(x, y, inside, score)
     Entity.new(self, x, y);
-    self:setSprite("Assets/chest_sheet.png")
+    self:setSprite(Assets.CHEST)
     self:setScale(1, 1)
     self:setHitbox(-5, -7, 10, 7)
     self:setPivot(8, 14)
     self.collisionOn = true
 
-    self:setupAnimation("Assets/chest_sheet.png", 4, 1)
+    self:setupAnimation(Assets.CHEST, 4, 1)
     self:addAnimation("CHEST", {1}, 10, false)
     self:addAnimation("OPEN", {1, 2, 3, 4}, 10, false)
     self.animation:play("CHEST")

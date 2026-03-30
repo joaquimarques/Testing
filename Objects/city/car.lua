@@ -4,7 +4,7 @@ Car = Entity:extend()
 function Car:new(rightWay) --boolean
     Entity.new(self, rightWay and 128 or 32, rightWay and 224 or -32)
     self.rightWay = rightWay
-    self.initialX = self.x
+    self.initialX, self.initialY = self.x, self.y
     self.velocity.y = rightWay and -65 or 65
     self.colors = {"GREEN", "RED", "PURPLE"}
     self.timer = 0
@@ -13,7 +13,7 @@ function Car:new(rightWay) --boolean
 
     self:setPivot(16, 32)
     self:setHitbox(-13, -20, 26, 20)
-    self:setupAnimation("Assets/City/cars.png", 3, 2)
+    self:setupAnimation(Assets.CITY_CAR, 3, 2)
     self:addAnimation("GREEN FRONT", {1}, 12, false)
     self:addAnimation("GREEN BACK", {4}, 12, false)
     self:addAnimation("RED FRONT", {2}, 12, false)
@@ -35,21 +35,21 @@ function Car:update(dt)
     self.velocity.x = math.cos(self.timer * 3) * 30
     self:applyVelocity(dt)
 
-    --[[IsOverlappingClass(self, Player, function (en)
-        en:squash()
-        self.splat:play()
-    end)
-    IsOverlappingClass(self, Pedestrian, function (en)
-        en:squash()
-        self.splat:play()
-    end)]]--
     IsOverlappingClasses(self, {Player, Pedestrian}, function (en)
         en:squash()
     end)
+
+    if self.rightWay and self.y < self.initialY-256 then
+        print("UPPED")
+        self:destroy(CurrentStage.objects)
+    elseif self.rightWay == false and self.y > self.initialY+256 then
+        print("DOWNED")
+        self:destroy(CurrentStage.objects)
+    end
 end
 
 function Car:draw()
     love.graphics.setColor(0, 0, 0, 0.55)
-    love.graphics.ellipse("fill", self.x, self.y-4, 18, 8)
+    love.graphics.ellipse("fill", self.x, self.y-4, 16, 8)
     Entity.draw(self)
 end
