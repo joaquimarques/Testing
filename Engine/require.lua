@@ -24,6 +24,7 @@ function RequireAll()
     require("Objects.city.trafficLight")
     require("Objects.city.pedestrian")
     require("Objects.city.car")
+    require("Objects.city.bird")
 
     -- Stages
     require("Objects.stages.grassField")

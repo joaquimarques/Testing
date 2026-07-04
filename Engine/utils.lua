@@ -210,7 +210,7 @@ function Utils.lineIntersection(x1,y1,x2,y2, x3,y3,x4,y4)
     if uA >= 0 and uA <= 1 and uB >= 0 and uB <= 1 then
         --local intersecX = x1 + (uA * (x2-x1))
         --local intersecY = y1 + (uA * (y2-y1))
-        -- ^ I can use the intersection position if I want to
+        -- ^ I can have the intersection position if I want to
         inter = true
     end
     return inter

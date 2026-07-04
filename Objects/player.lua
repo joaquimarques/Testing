@@ -10,8 +10,8 @@ function Player:new(x, y)
     self.collisionMask = {"wall"}
     
     self.hp = 20
-    self.maxSpeed = 120
-    self.acceleration = 8
+    self.maxSpeed = 130
+    self.acceleration = 9
     self.friction = 10
     self.canShoot = true
     self.shootDelay = 0.01

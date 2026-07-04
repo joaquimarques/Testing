@@ -12,6 +12,7 @@ Assets = {
     CITY_CAR = love.graphics.newImage("Assets/City/cars.png"),
     CITY_PEDESTRIAN = love.graphics.newImage("Assets/City/crosswalk_people.png"),
     CITY_LIGHTS = love.graphics.newImage("Assets/City/traffic_light.png"),
+    CITY_BIRD = love.graphics.newImage("Assets/City/bird.png"),
 
     -- MUSIC & SOUND EFFECTS
     

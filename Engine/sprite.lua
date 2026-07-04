@@ -16,6 +16,10 @@ function Sprite:new(x, y, spritePath)
     self.modulate = {r = 1, g = 1, b = 1, a = 1}
     self.offset = Vector(0, 0)
     self.z = 0
+    self.startOffset = Vector(0, 0)
+    self.shakeStrength = 0.0
+    self.shakeDecayRate = 0.0
+    self.shakeOffset = Vector(0, 0)
     self.animation = {
         spriteSheet = nil,
         isAnim = false,
@@ -60,6 +64,7 @@ local function fpsToMs(frames, fps)
 end
 
 function Sprite:update(dt)
+    -- draw animation frames
     if self.animation.playing then
         self.animation.currentTime = self.animation.currentTime + dt
         --self.animation.animations[self.animation.currentAnim].duration = (self.animation.animations[self.animation.currentAnim].ms * #self.animation.animations[self.animation.currentAnim].frames) / 1000
@@ -72,6 +77,14 @@ function Sprite:update(dt)
             end
             self.animation.currentTime = self.animation.currentTime - self.animation.animations[self.animation.currentAnim].duration
         end
+    end
+
+    -- sprite shake
+    if self.shakeStrength > 0.0001 then
+        self.shakeOffset = Vector( math.random(-self.shakeStrength, self.shakeStrength), math.random(-self.shakeStrength, self.shakeStrength) )
+        self.offset = self.startOffset + self.shakeOffset
+        self.shakeStrength = Utils.lerp(self.shakeStrength, 0.0, self.shakeDecayRate*dt)
+        --print(self.shakeStrength)
     end
 end
 
@@ -101,6 +114,7 @@ end
 
 function Sprite:setOffset(x, y)
     self.offset = Vector(x, y)
+    self.startOffset = self.offset
 end
 
 function Sprite:setupAnimation(spriteSheet, columns, rows)
@@ -128,4 +142,9 @@ end
 function Sprite:setZ(z)
     self.z = z
     UpdateObjectsIndexes()
+end
+
+function Sprite:shake(strength, decay)
+    self.shakeStrength = strength
+    self.shakeDecayRate = decay
 end

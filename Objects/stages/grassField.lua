@@ -23,7 +23,8 @@ function GrassField:load()
     end
     AddObject(self.objects, player)
     AddObject(self.objects, trafficLight)
-    AddObject(self.objects, Car(true))
+    AddObject(self.objects, Bird(125, 140, 60))
+    --AddObject(self.objects, Car(true))
 
     for i=1, 11 do
         local p = Pedestrian(i*16, math.random(-10, 0), Utils.chooseRandom({-1, 1}))
